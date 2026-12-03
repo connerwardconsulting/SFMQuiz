@@ -1366,7 +1366,9 @@ function hubUrl() {
 }
 
 function quizUrl(id, go) {
-  var keep = ["n", "e", "s", "sd", "src", "c", "d", "by", "goal", "lb", "pts", "debug"], parts = ["q=" + id];
+  var keep = ["n", "e", "s", "sd", "src", "c", "d", "by", "goal", "lb", "pts", "debug", "k"], parts = ["q=" + id];
+  var ext = QUIZZES.filter(function (q) { return q.id === id && q.href; })[0];
+  if (ext) { parts = []; keep.forEach(function (k) { if (qs.get(k)) parts.push(k + "=" + encodeURIComponent(qs.get(k))); }); return ext.href + (parts.length ? "?" + parts.join("&") : ""); }
   if (go) parts.push("go=1");
   keep.forEach(function (k) { if (qs.get(k)) parts.push(k + "=" + encodeURIComponent(qs.get(k))); });
   return location.pathname + "?" + parts.join("&");
@@ -2685,6 +2687,18 @@ window.__fBack = function () {
   F.i = F.hist.pop(); formSave(); renderForm();
 };
 
+/* ---- shared answers to Supabase ----------------------------------
+   With a member link key (?k=), the shared answers this quiz collected also go to the
+   SFM Supabase project, so Training Style and the app can read them on any device. */
+var SHARED_ENDPOINT = "https://hxriayzctfkbuelaumcy.supabase.co/functions/v1/training-style";
+function sendShared(given, source) {
+  var k = qs.get("k"); if (!k || !Object.keys(given).length) return;
+  try {
+    fetch(SHARED_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true, mode: "cors",
+      body: JSON.stringify({ variant: "shared-answers", t: k, source: source, shared: given }) }).catch(function () {});
+  } catch (e) {}
+}
+
 /* ---- finish ----------------------------------------------------- */
 function finishForm() {
   var spec = F.spec, c = makeCtx(F.a), onFile = {};
@@ -2693,9 +2707,11 @@ function finishForm() {
   allQs(spec).forEach(function (q) {
     if (q.shared && F.a[q.key] === undefined && pget(q.key) !== undefined && qVisible(q, c)) onFile[q.key] = pget(q.key);
   });
+  var given = {};
   allQs(spec).forEach(function (q) {
-    if (q.shared && F.a[q.key] !== undefined && qVisible(q, c)) pset(q.key, F.a[q.key]);
+    if (q.shared && F.a[q.key] !== undefined && qVisible(q, c)) { pset(q.key, F.a[q.key]); given[q.key] = F.a[q.key]; }
   });
+  sendShared(given, spec.id);
   if (F.a.name) { member.name = F.a.name; }
   if (F.a.email && validEmail(F.a.email)) { member.email = normEmail(F.a.email); }
   try { localStorage.setItem(LS, JSON.stringify(member)); } catch (e) {}
@@ -3885,6 +3901,9 @@ QUIZZES = [
     fwd: "Keeps your next block aimed at where you are now.",
     blurb: "Four minutes before each Longevity Check, so your re-test and your next block fit where you are now.",
     eligible: function () { return pulseOpen(); } },
+  { id: "training-style", num: 15, step: "start", name: "Training Style", mins: "7 min", href: "training-style/",
+    fwd: "Shows your trainer what keeps you coming back, and sets up your daily check-in.",
+    blurb: "How you train best: what keeps you going, how you like your week, and what could get in the way. Your trainer uses it to set up your first 90 days." },
   { id: "deepdive", num: 14, step: "personalize", name: "Full Review", mins: "15 min",
     fwd: "Every detail behind your habits, for the full picture.",
     blurb: "For when you want the full picture: the finer detail on hydration, food, movement, sleep, stress, purpose, your kitchen and your home.",

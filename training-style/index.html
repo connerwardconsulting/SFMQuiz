@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f0f11">
+<title>Training Style</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="skin-app.css">
+<link rel="stylesheet" href="skin-spa.css">
+<script src="config.js"></script>
+<script src="skin.js"></script>
+</head>
+<body>
+<main class="app" id="app" aria-live="polite">
+  <section class="screen intro" id="s-intro">
+    <div class="logo">THE SMART FIT <span>METHOD</span></div>
+    <div class="intro-art" aria-hidden="true">
+      <svg viewBox="0 0 240 120"><g fill="none" stroke-width="10" stroke-linecap="round">
+        <path d="M20 100 Q60 20 120 60 T220 20" stroke="var(--orange)"/>
+        <path d="M20 100 L220 100" stroke="currentColor" opacity=".18"/></g>
+        <circle cx="120" cy="60" r="12" fill="var(--orange)"/></svg>
+    </div>
+    <h1>How you<br>train best.</h1>
+    <p class="lede">Around 40 quick taps on what keeps you going, how you like to train and what could get in the way. Your trainer uses your answers to set up your first 90 days: how your weeks are booked, how much detail your reports show, and how we keep you on track.</p>
+    <p class="meta">About 7 minutes. Your answers save as you go. You get your full profile at the end.</p>
+    <button class="btn" id="startBtn">Start</button>
+  </section>
+
+  <section class="screen" id="s-who">
+    <div class="qwrap">
+      <div class="part">Before we start</div>
+      <h2 class="qt">Who is taking this?</h2>
+      <p class="qs">We use your email to match your answers to your member profile.</p>
+      <label class="fld"><span>First and last name</span><input id="whoName" autocomplete="name" maxlength="80"></label>
+      <label class="fld"><span>Email</span><input id="whoEmail" type="email" autocomplete="email" inputmode="email" maxlength="120"></label>
+      <p class="err" id="whoErr"></p>
+      <button class="btn" id="whoBtn">Continue</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s-q">
+    <header class="bar">
+      <button class="back" id="backBtn" aria-label="Back">&larr; Back</button>
+      <div class="prog" aria-hidden="true"><i id="progFill"></i></div>
+      <span class="count" id="count"></span>
+    </header>
+    <div class="qwrap" id="qwrap">
+      <div class="part" id="qPart"></div>
+      <h2 class="qt" id="qText"></h2>
+      <p class="qs" id="qSub"></p>
+      <div id="qItems"></div>
+      <p class="err" id="qErr"></p>
+      <button class="btn" id="nextBtn">Next</button>
+    </div>
+  </section>
+
+  <section class="screen result" id="s-result">
+    <div class="r-head">
+      <div class="part">Your Training Style</div>
+      <h1 id="rHead"></h1>
+      <p class="r-axes" id="rAxes"></p>
+      <p class="lede" id="rLede"></p>
+      <p class="lede between" id="rBetween"></p>
+      <div class="blendwrap"><div class="blend-h">Your blend</div><div id="rBlend"></div></div>
+    </div>
+    <div class="r-body">
+      <div class="block"><h3>All four styles, in your mix</h3><div class="styles4" id="r4"></div></div>
+      <div class="block"><h3>Your profile</h3><div id="rBars"></div></div>
+      <div class="block"><h3>What drives you</h3><p class="drive" id="rDrive"></p><p class="goal" id="rGoal"></p></div>
+      <div class="block"><h3>Your strengths</h3><ul id="rStr"></ul></div>
+      <div class="block"><h3>Where we'll back you up</h3><dl class="plays" id="rBack"></dl></div>
+      <div class="block"><h3>Your first 90 days</h3><ol class="tl" id="rTl"></ol></div>
+      <div class="block"><h3>Your settings</h3><dl id="rSet"></dl></div>
+      <div class="block" id="rCheck"><h3>Your daily check-in</h3>
+        <p>Thirty seconds before a session, or any time. See how today compares with your usual, get the best way into today's session in your style, and build a record of every time you showed up anyway.</p>
+        <a class="btn" id="rCheckLink" href="checkin.html" style="margin-top:14px">Open my check-in</a>
+        <p class="is" style="margin-top:10px">Add it to your home screen so it's one tap away.</p></div>
+      <div class="block staff" id="rStaff" hidden></div>
+      <p class="sync" id="sync"></p>
+      <p class="thanks">Your trainer has your answers and will build them into your first consultation.</p>
+      <a class="btn ghost" id="hubLink" href="#">See your other quizzes</a>
+      <button class="skip" id="redoBtn">Retake</button>
+      <p class="foot">Your profile shapes how we coach you. It describes preferences, not ability, and you can retake it any time.</p>
+    </div>
+  </section>
+</main>
+<script src="quiz.js"></script>
+<script src="checkin-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

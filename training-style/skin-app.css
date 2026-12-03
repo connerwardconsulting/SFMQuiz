@@ -1,0 +1,49 @@
+/* ===== SmartFit Method app theme =====
+   Matches the member app (Dec 2026 screen recording): near-black ground, dark rounded cards,
+   lavender secondary text, purple glow and selection, orange gradient for the main action,
+   system sans for headings, monospace figures. Dark only, like the app. */
+
+html[data-skin=app]{color-scheme:dark;
+  --ink:#f2f1f6;--paper:#0f0f11;--card:#18181d;--rule:#2b2a33;--muted:#a7a5bd;--orange:#ff5a1f;--deep:#0f0f11;--purple:#8d7bff;--good:#5fd39a}
+html[data-skin=app] body{background:#0f0f11;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",Roboto,"Segoe UI",sans-serif}
+html[data-skin=app] h1,html[data-skin=app] h2,html[data-skin=app] .goal,html[data-skin=app] .logo,html[data-skin=app] .s4 .s4h b,html[data-skin=app] .kpi b{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",Roboto,sans-serif!important;font-weight:400;letter-spacing:-.01em}
+html[data-skin=app] .pt,html[data-skin=app] .cmp .cn,html[data-skin=app] .s4 .s4h b,html[data-skin=app] .bar-num,html[data-skin=app] .count,html[data-skin=app] .legend b,html[data-skin=app] .staff td:last-child{font-family:ui-monospace,"SF Mono",Menlo,monospace!important}
+html[data-skin=app] .intro,html[data-skin=app] .r-head{background:radial-gradient(120% 70% at 80% 0%,rgba(110,80,230,.32),transparent 60%),#0f0f11;color:var(--ink)}
+html[data-skin=app] .logo{font-size:15px;letter-spacing:.14em;opacity:.8}
+html[data-skin=app] .logo span{color:var(--ink)}
+html[data-skin=app] .part{color:var(--purple)}
+html[data-skin=app] .btn{background:linear-gradient(90deg,#8f2a0c,#ff4b12);border-radius:14px;font-family:inherit;font-weight:600}
+html[data-skin=app] .btn.ghost,html[data-skin=app] .btn.ghost.on-dark{background:transparent;color:var(--ink);border:1.5px solid var(--rule)}
+html[data-skin=app] .bar{background:#0f0f11;border-color:var(--rule)}
+html[data-skin=app] .back{color:var(--orange)}
+html[data-skin=app] .prog i,html[data-skin=app] .s4 .s4bar i,html[data-skin=app] .cmp .ct i{background:var(--orange)}
+html[data-skin=app] .opt{background:#1c1b22;border-color:#2d2c36;border-radius:18px;color:var(--ink)}
+html[data-skin=app] .opt.sel{border-color:var(--purple);background:#262040}
+html[data-skin=app] .opt .dot{border-color:#4a4858}
+html[data-skin=app] .opt.sel .dot{border-color:var(--purple);background:var(--purple)}
+html[data-skin=app] .pt{border-radius:999px;background:#1f1e25;border-color:#2d2c36;color:var(--ink);font-weight:500}
+html[data-skin=app] .pt.sel{background:linear-gradient(90deg,#8f2a0c,#ff4b12);border-color:transparent}
+html[data-skin=app] textarea,html[data-skin=app] input{background:#1c1b22;border-color:#2d2c36;color:var(--ink)}
+html[data-skin=app] .block,html[data-skin=app] .s4,html[data-skin=app] .panel{background:#17171b;border-color:#2a2930;border-radius:24px}
+html[data-skin=app] .s4{border-radius:18px;background:#1c1b22}
+html[data-skin=app] .track{background:#2b2a33}
+html[data-skin=app] .track i{border-color:#17171b}
+html[data-skin=app] .r-axes{background:rgba(141,123,255,.18);color:#cfc6ff}
+html[data-skin=app] .blend{background:#2b2a33}
+html[data-skin=app] .c0{background:#ff5a1f}
+html[data-skin=app] .c1{background:#8d7bff}
+html[data-skin=app] .c2{background:#5f5a7a}
+html[data-skin=app] .c3{background:#3a3848}
+html[data-skin=app] .block li::before,html[data-skin=app] .tl li::before{background:var(--orange)}
+html[data-skin=app] .tl li{border-color:#2b2a33}
+html[data-skin=app] .staff{border-color:var(--purple)}
+html[data-skin=app] .err,html[data-skin=app] .sync.warn,html[data-skin=app] .item.miss .it{color:#ff7a59}
+html[data-skin=app] .gauge .g-track{background:#2b2a33}
+html[data-skin=app] .gauge .g-today{border-color:#0f0f11}
+html[data-skin=app] .cmp .ct{background:#2b2a33}
+html[data-skin=app] .cmp .ct b{background:#f2f1f6}
+html[data-skin=app] .cmp .up{color:#5fd39a}
+html[data-skin=app] .cmp .dn{color:#ff8a66}
+html[data-skin=app] .legend2 span.a::before{background:#5fd39a}
+html[data-skin=app] .opt .tag{background:var(--purple)}
+html[data-skin=app] .preview{background:#1c1b22;border-top:1px solid #2b2a33}

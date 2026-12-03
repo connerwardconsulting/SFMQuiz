@@ -1,0 +1,57 @@
+/* ===== Med spa skin =====
+   Cream and sand ground, warm espresso ink, champagne-bronze accents, sage as a quiet second colour.
+   Cormorant Garamond for display, Jost for text. Thin rules, soft shadows, pill buttons, generous air. */
+html[data-skin=spa]{color-scheme:light;
+  --ink:#2e2823;--paper:#f6f1ea;--card:#fdfaf5;--rule:#e6ddd0;--muted:#8b7f73;--orange:#a9845a;--deep:#efe6da;--purple:#a9845a;
+  --espresso:#4a3f36;--sage:#9aa58f;--good:#6f8a64;--warm:#b5673f}
+html[data-skin=spa] body{background:var(--paper);color:var(--ink);font-family:"Jost","Helvetica Neue",Arial,sans-serif;font-weight:400}
+html[data-skin=spa] h1,html[data-skin=spa] h2,html[data-skin=spa] .goal,html[data-skin=spa] .kpi b,html[data-skin=spa] .s4 .s4h b{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:500;letter-spacing:0}
+html[data-skin=spa] .intro h1{font-size:52px;line-height:1}
+html[data-skin=spa] .r-head h1{font-size:clamp(42px,12vw,56px);line-height:1}
+html[data-skin=spa] .qt{font-size:34px;line-height:1.05}
+html[data-skin=spa] .logo{font-family:"Jost",sans-serif;font-size:12px;font-weight:500;letter-spacing:.32em;color:var(--espresso)}
+html[data-skin=spa] .logo span{color:var(--espresso)}
+html[data-skin=spa] .part{font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--orange)}
+html[data-skin=spa] .intro,html[data-skin=spa] .r-head{background:linear-gradient(180deg,#ece2d4 0%,#f3ebe0 55%,var(--paper) 100%);color:var(--ink)}
+html[data-skin=spa] .intro-art{color:var(--ink)}
+html[data-skin=spa] .lede{opacity:1;color:#5b5047}
+html[data-skin=spa] .meta{opacity:1;color:var(--muted)}
+html[data-skin=spa] .btn{background:var(--espresso);color:#f8f2ea;border-radius:999px;font-family:"Jost",sans-serif;font-weight:500;letter-spacing:.06em;box-shadow:0 6px 18px rgba(74,63,54,.18)}
+html[data-skin=spa] .btn.ghost,html[data-skin=spa] .btn.ghost.on-dark{background:transparent;color:var(--espresso);border:1px solid #cdbfae;box-shadow:none}
+html[data-skin=spa] .bar{background:rgba(246,241,234,.92);backdrop-filter:blur(8px);border-color:var(--rule)}
+html[data-skin=spa] .back{color:var(--espresso)}
+html[data-skin=spa] .prog{height:3px}
+html[data-skin=spa] .prog i{background:var(--orange)}
+html[data-skin=spa] .it{font-weight:500}
+html[data-skin=spa] .opt{background:var(--card);border:1px solid var(--rule);border-radius:16px;font-family:"Jost",sans-serif;font-weight:400;box-shadow:0 1px 2px rgba(60,40,20,.03)}
+html[data-skin=spa] .opt.sel{border-color:var(--orange);background:#f4eadc}
+html[data-skin=spa] .opt .dot{border:1px solid #cdbfae}
+html[data-skin=spa] .opt.sel .dot{background:var(--orange);border-color:var(--orange)}
+html[data-skin=spa] .pt{border-radius:999px;background:var(--card);border:1px solid var(--rule);font-family:"Jost",sans-serif;font-weight:400;color:var(--ink)}
+html[data-skin=spa] .pt.sel{background:var(--espresso);border-color:var(--espresso);color:#f8f2ea}
+html[data-skin=spa] textarea,html[data-skin=spa] input{background:var(--card);border:1px solid var(--rule);font-family:"Jost",sans-serif}
+html[data-skin=spa] .block{background:var(--card);border:1px solid #ece4d8;border-radius:22px;box-shadow:0 1px 2px rgba(60,40,20,.03),0 10px 30px rgba(60,40,20,.05)}
+html[data-skin=spa] .block h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:23px;font-weight:500}
+html[data-skin=spa] .s4{background:#f9f4ec;border:1px solid #ece4d8;border-radius:16px}
+html[data-skin=spa] .s4 .s4h b{color:var(--espresso);font-size:30px}
+html[data-skin=spa] .s4 .s4bar,html[data-skin=spa] .track,html[data-skin=spa] .cmp .ct,html[data-skin=spa] .blend{background:#ebe2d5}
+html[data-skin=spa] .s4 .s4bar i,html[data-skin=spa] .cmp .ct i{background:var(--orange)}
+html[data-skin=spa] .track i{background:var(--espresso);border-color:var(--card)}
+html[data-skin=spa] .r-axes{background:rgba(169,132,90,.14);color:#7a5d3c}
+html[data-skin=spa] .blend{height:10px}
+html[data-skin=spa] .c0{background:var(--espresso)}html[data-skin=spa] .c1{background:var(--orange)}html[data-skin=spa] .c2{background:var(--sage)}html[data-skin=spa] .c3{background:#d9cbb8}
+html[data-skin=spa] .block li::before,html[data-skin=spa] .tl li::before{background:var(--orange);width:7px;height:7px}
+html[data-skin=spa] .tl li::before{width:10px;height:10px;left:-6px}
+html[data-skin=spa] .tl li{border-color:var(--rule)}
+html[data-skin=spa] .staff{border:1px dashed var(--orange)}
+html[data-skin=spa] .gauge .g-track{background:#e3d8c9;height:8px}
+html[data-skin=spa] .gauge .g-today{background:var(--espresso);border-color:#f3ebe0}
+html[data-skin=spa] .gauge .g-base{background:var(--ink)}
+html[data-skin=spa] .cmp .ct b{background:var(--ink)}
+html[data-skin=spa] .cmp .up{color:var(--good)}html[data-skin=spa] .cmp .dn{color:var(--warm)}
+html[data-skin=spa] .opt .tag{background:var(--orange);color:#fff;font-family:"Jost",sans-serif;font-weight:500;letter-spacing:.04em}
+html[data-skin=spa] .err,html[data-skin=spa] .sync.warn,html[data-skin=spa] .item.miss .it{color:var(--warm)}
+html[data-skin=spa] .legend2 span.a::before{background:var(--good)}
+html[data-skin=spa] .preview{background:#efe6da;color:var(--ink);border-top:1px solid var(--rule)}
+html[data-skin=spa] .preview a{color:var(--espresso)!important}
+html[data-skin=spa] .item{border-color:#ece4d8}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f0f11">
+<title>Daily Check-in</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="skin-app.css">
+<link rel="stylesheet" href="skin-spa.css">
+<script src="config.js"></script>
+<script src="skin.js"></script>
+</head>
+<body>
+<main class="app" aria-live="polite">
+  <section class="screen intro" id="c-home">
+    <div class="logo">THE SMART FIT <span>METHOD</span></div>
+    <div class="part" style="margin-top:34px" id="hStyle"></div>
+    <h1 id="hTitle">How are you today?</h1>
+    <p class="lede" id="hLede">Six quick taps. See where you are against your usual, and the best way into today's session.</p>
+    <p class="meta" id="hMeta">About 30 seconds.</p>
+    <button class="btn" id="hStart">Check in</button>
+    <a class="btn ghost on-dark" id="hProfile" href="index.html" hidden>Take your Training Style profile first</a>
+  </section>
+
+  <section class="screen" id="c-after">
+    <div class="qwrap">
+      <div class="part">After your session</div>
+      <h2 class="qt">How do you feel now?</h2>
+      <p class="qs" id="aBefore"></p>
+      <div class="scale" id="aScale"></div><div class="ends"><span>Low</span><span>Great</span></div>
+      <div class="it" style="margin-top:26px">What did you do?</div>
+      <div class="opts" id="aDid"></div>
+      <p class="err" id="aErr"></p>
+      <button class="btn" id="aSave">Save</button>
+      <button class="skip" id="aLater">Not yet</button>
+    </div>
+  </section>
+
+  <section class="screen" id="c-q">
+    <header class="bar"><button class="back" id="qBack">&larr; Back</button><div class="prog"><i style="width:50%"></i></div><span class="count">Check-in</span></header>
+    <div class="qwrap">
+      <div class="part">Today</div>
+      <h2 class="qt">Where are you right now?</h2>
+      <div id="ciItems"></div>
+      <p class="err" id="ciErr"></p>
+      <button class="btn" id="ciNext">See today</button>
+    </div>
+  </section>
+
+  <section class="screen result" id="c-today">
+    <div class="r-head">
+      <div class="part" id="tStyle"></div>
+      <h1 id="tHead"></h1>
+      <div class="gauge" id="tGauge"></div>
+      <p class="lede" id="tLede"></p>
+    </div>
+    <div class="r-body">
+      <div class="block"><h3 id="tCmpH">Today against your usual</h3><div id="tCompare"></div></div>
+      <div class="block"><h3>Your move today</h3><ul id="tMoves"></ul></div>
+      <div class="block" id="tWordsB"><h3>In your own words</h3><dl class="plays" id="tWords"></dl></div>
+      <div class="block"><h3>Choose today's session</h3><div class="opts" id="tOpts"></div><p class="thanks" id="tChosen"></p></div>
+      <div class="block" id="tProofB"><h3>Your track record</h3><ul id="tProof"></ul><div class="fig" id="tChart" aria-label="Your last check-ins"></div></div>
+      <p class="sync" id="sync"></p>
+      <a class="btn ghost" id="tDone" href="#">Done</a>
+    </div>
+  </section>
+</main>
+<script src="checkin-core.js"></script>
+<script src="checkin.js"></script>
+</body>
+</html>
