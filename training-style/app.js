@@ -22,7 +22,7 @@
   var member = load(MEMBER_KEY, {}) || {};
   if (qs.get("n")) member.name = qs.get("n");
   if (qs.get("e")) member.email = qs.get("e");
-  if (qs.get("k")) member.token = qs.get("k");
+  if (qs.get("m")) member.token = qs.get("m");
   if (member.email) member.email = String(member.email).trim().toLowerCase();
   if (!member.session) member.session = "s_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   save(MEMBER_KEY, member);
@@ -32,7 +32,7 @@
      "From your earlier answers" with a Change button. Sources, newest answer wins:
        1. the quiz hub's saved profile on this device (sfm_profile_v2: { f: { key: { v, at } } })
        2. ?pf= on the link: base64url JSON { key: value } or { key: { v, at } } (the journey email can carry it)
-       3. CFG.sharedEndpoint: GET ?k=<member link token> (sent as t=) returns { key: { v, at } } (Supabase training_style.shared_answers)
+       3. CFG.sharedEndpoint: GET ?m=<member link token> (sent as t=) returns { key: { v, at } } (Supabase training_style.shared_answers)
      Context keys (why_now, first90, still_doing, goal_primary, start_point...) are read for the results and never asked. */
   var PROFILE_KEY = "sfm_profile_v2";
   var SHARED = {};
@@ -76,7 +76,7 @@
     save(KEY, st);
   }
   function loadRemote(done) {
-    var code = qs.get("k") || member.token;
+    var code = qs.get("m") || member.token;
     if (!CFG.sharedEndpoint || !code) { done(); return; }
     var finished = false, end = function () { if (!finished) { finished = true; done(); } };
     setTimeout(end, 2500);
@@ -245,7 +245,7 @@
     }).join("");
     try {
       var code = window.TSC.encodeProfile(r); save("sfm_ts_profile", window.TSC.decodeProfile(code));
-      var lp = new URLSearchParams(); lp.set("b", code); if (member.name) lp.set("n", member.name); if (member.email) lp.set("e", member.email); lp.set("s", studio); if (member.token) lp.set("k", member.token);
+      var lp = new URLSearchParams(); lp.set("b", code); if (member.name) lp.set("n", member.name); if (member.email) lp.set("e", member.email); lp.set("s", studio); if (member.token) lp.set("m", member.token);
       $("rCheckLink").href = "checkin.html?" + lp.toString();
     } catch (e) {}
     $("rBars").innerHTML = r.bars.map(function (b) {

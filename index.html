@@ -1360,13 +1360,13 @@ var QUIZZES = [
 ];
 
 function hubUrl() {
-  var keep = ["n", "e", "s", "sd", "src", "c", "d", "by", "goal", "lb", "pts", "debug"], parts = [];
+  var keep = ["n", "e", "s", "sd", "src", "c", "d", "by", "goal", "lb", "pts", "debug", "m"], parts = [];
   keep.forEach(function (k) { if (qs.get(k)) parts.push(k + "=" + encodeURIComponent(qs.get(k))); });
   return location.pathname + (parts.length ? "?" + parts.join("&") : "");
 }
 
 function quizUrl(id, go) {
-  var keep = ["n", "e", "s", "sd", "src", "c", "d", "by", "goal", "lb", "pts", "debug", "k"], parts = ["q=" + id];
+  var keep = ["n", "e", "s", "sd", "src", "c", "d", "by", "goal", "lb", "pts", "debug", "m"], parts = ["q=" + id];
   var ext = QUIZZES.filter(function (q) { return q.id === id && q.href; })[0];
   if (ext) { parts = []; keep.forEach(function (k) { if (qs.get(k)) parts.push(k + "=" + encodeURIComponent(qs.get(k))); }); return ext.href + (parts.length ? "?" + parts.join("&") : ""); }
   if (go) parts.push("go=1");
@@ -2692,7 +2692,7 @@ window.__fBack = function () {
    SFM Supabase project, so Training Style and the app can read them on any device. */
 var SHARED_ENDPOINT = "https://hxriayzctfkbuelaumcy.supabase.co/functions/v1/training-style";
 function sendShared(given, source) {
-  var k = qs.get("k"); if (!k || !Object.keys(given).length) return;
+  var k = qs.get("m"); if (!k || !Object.keys(given).length) return;
   try {
     fetch(SHARED_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true, mode: "cors",
       body: JSON.stringify({ variant: "shared-answers", t: k, source: source, shared: given }) }).catch(function () {});
@@ -3969,7 +3969,7 @@ function stepOf(q) { return STEPS.filter(function (s) { return s.id === q.step; 
 function routeOrder(c) {
   var sport = c.has("goal_primary", "G_TRAIN") || c.has("goal_secondary", "G_TRAIN") ||
     (c.v("activities") || []).filter(function (x) { return x !== "Walking" && x !== "Travel"; }).length > 0;
-  var o = ["consult", "health", "finder", "glp1", "bones", "starting-picture", "lifestyle", "fatloss"];
+  var o = ["consult", "health", "finder", "training-style", "glp1", "bones", "starting-picture", "lifestyle", "fatloss"];
   o.push("food", "supplements", "pulse", "deepdive");
   var seen = {}; return o.filter(function (id) { if (seen[id]) return false; seen[id] = 1; return true; });
 }

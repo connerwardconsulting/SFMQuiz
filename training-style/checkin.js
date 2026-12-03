@@ -24,7 +24,7 @@
   var member = load(MEMBER_KEY, {}) || {};
   if (qs.get("n")) member.name = qs.get("n");
   if (qs.get("e")) member.email = String(qs.get("e")).trim().toLowerCase();
-  if (qs.get("k")) member.token = qs.get("k");
+  if (qs.get("m")) member.token = qs.get("m");
   if (!member.session) member.session = "s_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   save(MEMBER_KEY, member);
   var studio = (qs.get("s") || CFG.defaultStudio || "rsf").toLowerCase();
