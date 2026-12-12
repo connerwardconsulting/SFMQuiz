@@ -40,7 +40,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 .prog i{display:block;height:100%;width:0;background:var(--v)}
 .note{position:absolute;left:3vw;bottom:1.4vh;margin:0;font-size:clamp(10px,1.4vh,17px);color:var(--muted)}
 /* summary card */
-.summary{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(14,42,69,.92);opacity:0;pointer-events:none;transition:opacity .7s}
+.summary{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(14,42,69,.92);opacity:0;pointer-events:none;transition:opacity .4s}
 .summary.on{opacity:1}
 .card{text-align:center;max-width:80vw}
 .card .k{color:var(--v2);font-size:clamp(14px,2.6vh,32px);margin:0}
@@ -49,7 +49,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 .grid .n{font-family:var(--serif);font-size:clamp(34px,8.4vh,120px);line-height:1;font-variant-numeric:tabular-nums}
 .grid .n small{font-family:var(--sans);font-size:.33em;color:var(--muted);margin-left:.2em}
 .grid .l{color:var(--muted);font-size:clamp(12px,2.1vh,26px);margin-top:.6vh}
-.pb{display:inline-block;margin-top:4vh;padding:1vh 2vw;border-radius:999px;background:var(--gold);color:#2A1D05;font-weight:600;font-size:clamp(16px,3.4vh,44px);opacity:0;transform:scale(.9);transition:opacity .5s .4s,transform .5s .4s}
+.pb{display:inline-block;margin-top:4vh;padding:1vh 2vw;border-radius:999px;background:var(--gold);color:#2A1D05;font-weight:600;font-size:clamp(16px,3.4vh,44px);opacity:0;transform:scale(.9);transition:opacity .4s .2s,transform .4s .2s}
 .summary.on .pb.show{opacity:1;transform:none}
 .empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;font-family:var(--serif);font-size:clamp(28px,6vh,80px)}
 .offline{position:fixed;right:16px;bottom:12px;font:12px var(--sans);color:#ffb4b4;background:rgba(0,0,0,.3);border-radius:8px;padding:6px 10px}
@@ -105,7 +105,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
   window.addEventListener('resize',size);
 
   // Timeline in seconds of animation
-  var WARM=2.2,SPR=3.0,REC=1.1,COOL=1.8,HOLD_SUM=6;
+  // Each ride: 12s of riding + 3s summary = 15s (PB rides hold 1s longer)
+  var RIDE=12,WARM=0.9,COOL=0.7,SPR=1.4,REC=0.5,HOLD_SUM=3;
 
   function rng(seed){var s=seed>>>0||1;return function(){s^=s<<13;s^=s>>>17;s^=s<<5;return ((s>>>0)%10000)/10000;};}
   function hash(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
@@ -115,6 +116,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
     var sp=(r.sprints||[]).filter(function(s){return s&&s.avg>0;});
     var R=rng(hash((r.workout||'')+r.peak_w+r.kj+r.work_w));
     var pts=[],segs=[],t=0,SPS=30;
+    var k_=sp.length||1,unit=(RIDE-WARM-COOL)/(k_*3+(k_-1)*1.1);SPR=unit*3;REC=unit*1.1;
     var base=Math.max(10,Math.round((r.work_w||100)*0.28));
     function push(n,f){for(var i=0;i<n;i++){pts.push(Math.max(0,f(i/n)));}}
     push(Math.round(WARM*SPS),function(x){return base*(0.6+0.4*x)+(R()-.5)*base*0.15;});
@@ -231,7 +233,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
     $('sum-kj').textContent=r.kj==null?'—':fmt.format(r.kj);
     $('sum-pb').classList.toggle('show',!!r.is_pb);
     $('summary').classList.add('on');
-    setTimeout(function(){idx++;playRide();},(HOLD_SUM+(r.is_pb?2:0))*1000);
+    setTimeout(function(){idx++;playRide();},(HOLD_SUM+(r.is_pb?1:0))*1000);
   }
 
   var off=null,started=false;
