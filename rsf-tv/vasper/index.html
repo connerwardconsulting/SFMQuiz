@@ -117,7 +117,7 @@ td.n{font-family:var(--serif);color:var(--v)}
         </div>
         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:1vh">
           <span class="badge" id="rp-pb">★ New personal best</span>
-          <div class="dots" id="rp-dots"></div>
+          
         </div>
       </div>
       <div class="rp-body">
@@ -138,7 +138,7 @@ td.n{font-family:var(--serif);color:var(--v)}
     <div class="card today">
       <h2 class="h2">Today</h2>
       <div class="tiles">
-        <div class="tile"><p class="label">Rides</p><span class="num" id="t-rides">—</span></div>
+        <div class="tile"><p class="label">Average sprint power</p><span class="num"><span id="t-avgw">—</span><span class="unit">W</span></span></div>
         <div class="tile pbt"><p class="label">Personal bests</p><span class="num" id="t-pbs">—</span></div>
         <div class="tile"><p class="label">Energy output</p><span class="num"><span id="t-kj">—</span><span class="unit">kJ</span></span></div>
         <div class="tile"><p class="label">Highest wattage</p><span class="num"><span id="t-peak">—</span><span class="unit">W</span></span></div>
@@ -158,23 +158,17 @@ td.n{font-family:var(--serif);color:var(--v)}
       <p class="sub">All-time studio records on one ride: peak watts, best average work watts, most kJ. <span class="star">★</span> Staff record.</p>
     </div>
     <div class="panel" data-panel>
-      <div class="ph"><h2 class="h2">Protocol records <small>all-time bests on each protocol</small></h2><div class="pdots"></div></div>
-      <table><thead><tr><th>Protocol</th><th>Rides, 30 days</th><th>Record peak</th><th>Most energy</th><th>Avg between the lines</th></tr></thead><tbody id="protos"></tbody></table>
+      <div class="ph"><h2 class="h2">Protocol records <small>all-time bests, most popular first</small></h2><div class="pdots"></div></div>
+      <table><thead><tr><th>Protocol</th><th>Record peak</th><th>Most energy</th><th>Avg between the lines</th></tr></thead><tbody id="protos"></tbody></table>
     </div>
     <div class="panel" data-panel>
-      <div class="ph"><h2 class="h2">The last two weeks <small>rides per day</small></h2><div class="pdots"></div></div>
+      <div class="ph"><h2 class="h2">The last two weeks <small>how busy the bike has been</small></h2><div class="pdots"></div></div>
       <div class="split">
         <div style="display:flex;flex-direction:column;min-height:0;gap:.6vh">
           <div class="days" id="days"></div>
           <div class="dlab" id="dlab"></div>
         </div>
-        <div style="display:flex;flex-direction:column;justify-content:space-between;gap:1vh">
-          <div class="tot">
-            <div><p class="label">Rides</p><span class="num" id="g-rides">—</span></div>
-            <div><p class="label">Hours</p><span class="num" id="g-hours">—</span></div>
-            <div><p class="label">Riders</p><span class="num" id="g-riders">—</span></div>
-            <div></div>
-          </div>
+        <div style="display:flex;flex-direction:column;justify-content:center;gap:1vh">
           <div>
             <p class="label">Total energy</p>
             <span class="num" style="font-size:clamp(26px,6vh,80px);color:var(--v);line-height:1.05;display:block"><span id="g-kj">—</span><span class="unit">kJ</span></span>
@@ -205,12 +199,12 @@ td.n{font-family:var(--serif);color:var(--v)}
 
   function renderStatic(){
     var t=first('today')||{};
-    $('t-rides').textContent=n(t.rides_today);$('t-pbs').textContent=n(t.pbs_today);
+    $('t-avgw').textContent=n(t.avg_work_w_today);$('t-pbs').textContent=n(t.pbs_today);
     $('t-kj').textContent=n(t.kj_today);$('t-peak').textContent=n(t.peak_today);
     $('t-score').textContent=n(t.score_pct_today);$('t-band').textContent=n(t.in_band_today);
     var take=$('take');take.replaceChildren();
-    if(+t.rides_today>0){
-      take.append(el('b',null,n(t.rides_today)),' rides today, ',el('b',null,n(t.kj_today)),' kJ of work, ',el('b',null,n(t.pbs_today)),' personal bests. ',el('b',null,n(t.pbs_month)),' personal bests on Vasper in '+(t.month_name||'this month')+'.');
+    if(t.has_rides){
+      take.append(el('b',null,n(t.kj_today)),' kJ of work so far today and ',el('b',null,n(t.pbs_today)),' personal bests. ',el('b',null,n(t.pbs_month)),' personal bests on Vasper in '+(t.month_name||'this month')+'.');
     } else {
       take.append('First ride of the day is still up for grabs. ',el('b',null,n(t.pbs_month)),' personal bests on Vasper in '+(t.month_name||'this month')+'.');
     }
@@ -230,25 +224,25 @@ td.n{font-family:var(--serif);color:var(--v)}
     // Protocols
     var pb=$('protos');pb.replaceChildren();
     (D.protocols||[]).forEach(function(r){
-      var tr=el('tr');tr.append(el('td',null,r.workout),el('td','n',n(r.rides_30d)),el('td','n',n(r.record_w)+' W'),el('td','n',n(r.record_kj)+' kJ'),el('td','n',n(r.in_band)+'%'));pb.append(tr);
+      var tr=el('tr');tr.append(el('td',null,r.workout),el('td','n',n(r.record_w)+' W'),el('td','n',n(r.record_kj)+' kJ'),el('td','n',n(r.in_band)+'%'));pb.append(tr);
     });
     // Days
     var days=$('days'),dl=$('dlab');days.replaceChildren();dl.replaceChildren();
-    var dd=D.daily||[],mx=Math.max.apply(null,dd.map(function(r){return +r.rides;}).concat([1]));
+    var dd=D.daily||[],mx=100;
     dd.forEach(function(r){
-      var d=el('div','day'+(r.is_today?' t':''));d.append(el('span','c',n(r.rides)));
-      var b=el('div','b');b.style.height=(100*(+r.rides)/mx*0.82)+'%';d.append(b);days.append(d);
-      dl.append(el('div',r.is_today?'t':'',r.is_today?'Today':r.dow+' '+r.dom));
+      var d=el('div','day'+(r.is_today?' t':''));
+      var b=el('div','b');b.style.height=(+r.level*0.9)+'%';d.append(b);days.append(d);
+      dl.append(el('div',r.is_today?'t':'',r.is_today?'Today':r.dow));
     });
     var g=first('totals')||{};
-    $('g-rides').textContent=n(g.rides);$('g-hours').textContent=n(g.hours);$('g-riders').textContent=n(g.riders);
+    
     $('g-kj').textContent=n(g.kj);$('g-next').textContent=n(g.kj_next);$('g-go').textContent=n(g.kj_to_go);
     $('g-fill').style.width=Math.max(0,Math.min(100,+g.kj_pct||0))+'%';
   }
 
   // Replay
   function dots(){
-    var d=$('rp-dots');d.replaceChildren();
+    var d=$('rp-dots');if(!d)return;d.replaceChildren();
     rides.forEach(function(r,i){d.append(el('span','dot'+(i<idx?' done':'')+(i===idx?' on':'')+(r.is_pb?' pb':'')));});
   }
   function play(i){
@@ -261,7 +255,7 @@ td.n{font-family:var(--serif);color:var(--v)}
     idx=i%rides.length;var r=rides[idx];
     $('rp-kicker').textContent=r.is_today?"Today's rides, replayed":(r.day_name+"'s rides, replayed");
     $('rp-protocol').textContent=r.workout||'Ride';
-    $('rp-of').textContent='Ride '+(idx+1)+' of '+rides.length;
+    $('rp-of').textContent='';
     $('rp-pb').classList.toggle('show',false);
     dots();
     var sp=Array.isArray(r.sprints)?r.sprints:[];
