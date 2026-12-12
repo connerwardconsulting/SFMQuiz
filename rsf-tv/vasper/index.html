@@ -12,7 +12,7 @@
 :root{--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Source Serif 4',Georgia,serif;--bg:#F6F1E7;--fg:#1E211A;--muted:#5C6052;--line:#E6E0D2;--panel:#fff;--v:#1F5F99;--v-deep:#123E66;--v-tint:#E3EEF8;--v-mid:#9CC0E2;--gold:#B8862B;--gold-tint:#F6EBD3;--ok:#2E7D3A;--r:14px}
 html,body{margin:0;padding:0;background:var(--bg);height:100%;overflow:hidden}
 body{-webkit-font-smoothing:antialiased;font-family:var(--sans);color:var(--fg)}
-.wrap{height:100vh;box-sizing:border-box;padding:2.6vh 2.6vw;display:grid;grid-template-rows:auto minmax(0,1.55fr) minmax(0,1fr);gap:2vh}
+.wrap{height:100vh;box-sizing:border-box;padding:2.6vh 2.6vw;display:grid;grid-template-rows:auto minmax(0,1.3fr) minmax(0,1fr);gap:2vh}
 .card{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--v);border-radius:var(--r);padding:2vh 1.6vw;box-shadow:0 1px 2px rgba(30,33,26,.06);min-width:0;min-height:0;box-sizing:border-box}
 h1{font-family:var(--serif);font-weight:400;font-size:clamp(22px,4.4vh,60px);margin:0;line-height:1.1}
 h1 span{color:var(--v)}
@@ -35,13 +35,13 @@ h1 span{color:var(--v)}
 .rp-title .of{color:var(--muted);font-weight:400;font-size:.7em;margin-left:.4em}
 .badge{display:inline-block;background:var(--gold-tint);color:#7A5714;border:1px solid #E7D3A6;border-radius:999px;padding:.4vh .9vw;font-size:clamp(11px,1.8vh,22px);font-weight:500;white-space:nowrap;opacity:0;transform:translateY(-4px);transition:opacity .5s,transform .5s}
 .badge.show{opacity:1;transform:none}
-.dots{display:flex;gap:.45vw;flex-wrap:wrap;justify-content:flex-end;max-width:40%}
+.dots{display:flex;gap:.45vw;justify-content:flex-end}
 .dot{width:clamp(6px,1.1vh,14px);height:clamp(6px,1.1vh,14px);border-radius:50%;background:var(--v-tint);border:1px solid var(--v-mid)}
 .dot.done{background:var(--v-mid)}
 .dot.on{background:var(--v);border-color:var(--v)}
 .dot.pb{box-shadow:0 0 0 2px var(--gold)}
 .rp-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15vw);gap:1.6vw;min-height:0}
-.chart{position:relative;display:flex;align-items:stretch;gap:1vw;min-height:0;padding-top:3.4vh;border-bottom:2px solid var(--line)}
+.chart{flex:1;position:relative;display:flex;align-items:stretch;gap:1vw;min-height:0;padding-top:3.4vh;border-bottom:2px solid var(--line)}
 .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;min-width:0}
 .bar{width:100%;max-width:7vw;height:0;background:linear-gradient(180deg,var(--v) 0%,var(--v-deep) 100%);border-radius:10px 10px 3px 3px;position:relative;transition:height .75s cubic-bezier(.2,.8,.2,1)}
 .bar-val{position:absolute;left:0;right:0;top:.6vh;text-align:center;font-family:var(--serif);font-size:clamp(13px,2.4vh,30px);color:#fff;opacity:0;transition:opacity .4s .5s;font-variant-numeric:tabular-nums}
@@ -69,7 +69,7 @@ h1 span{color:var(--v)}
 
 /* rotating bottom */
 .bottom{position:relative;min-height:0}
-.panel{position:absolute;inset:0;opacity:0;transition:opacity .8s;display:flex;flex-direction:column;gap:1.2vh;pointer-events:none}
+.panel{position:absolute;inset:2vh 1.6vw;opacity:0;transition:opacity .8s;display:flex;flex-direction:column;gap:1.2vh;pointer-events:none}
 .panel.on{opacity:1}
 .ph{display:flex;justify-content:space-between;align-items:baseline;gap:1vw}
 .pdots{display:flex;gap:.5vw}
@@ -78,7 +78,7 @@ h1 span{color:var(--v)}
 .hof-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4vw;min-height:0}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th{font-size:clamp(10px,1.55vh,19px);color:var(--muted);font-weight:500;text-align:right;padding:.4vh .5vw;border-bottom:1px solid var(--line)}
-td{font-size:clamp(13px,2.35vh,30px);text-align:right;padding:.45vh .5vw;border-bottom:1px solid var(--line)}
+td{font-size:clamp(13px,2.15vh,28px);text-align:right;padding:.3vh .5vw;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
 td:first-child{color:var(--muted);font-size:clamp(11px,1.85vh,23px)}
 td.n{font-family:var(--serif);color:var(--v)}
