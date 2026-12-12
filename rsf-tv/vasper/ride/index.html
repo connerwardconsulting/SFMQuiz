@@ -59,7 +59,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 <div class="stage" id="stage">
   <div class="top">
     <div>
-      <p class="kicker" id="kicker">Today's rides, replayed</p>
+      <p class="kicker" id="kicker">Today's top rides, replayed</p>
       <h1 class="proto" id="proto">Vasper</h1>
       <span class="phase" id="phase">Warm-up</span>
     </div>
@@ -188,7 +188,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
     $('empty').style.display='none';$('stage').style.visibility='visible';
     idx=idx%rides.length;var r=rides[idx];
     var T=build(r);size();
-    $('kicker').textContent=r.is_today?"Today's rides, replayed":(r.day_name+"'s rides, replayed");
+    var when=r.is_today?"Today's":(r.day_name+"'s");
+    $('kicker').textContent=r.is_pb?(when+' personal bests, replayed'):(when+' top rides, replayed');
     $('proto').textContent=r.workout||'Vasper ride';
     sprintChips(T.sp);
     ['s-kj','s-peak'].forEach(function(k){$(k).textContent='0';});$('s-score').textContent='—';$('s-band').textContent='—';
@@ -236,12 +237,16 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
     setTimeout(function(){idx++;playRide();},(HOLD_SUM+(r.is_pb?1:0))*1000);
   }
 
+  // Show at most 3 rides: the day's personal bests first, then the highest-energy rides.
+  function pick(all){
+    var pbs=all.filter(function(r){return r.is_pb;}).sort(function(a,b){return (b.kj||0)-(a.kj||0);});
+    var rest=all.filter(function(r){return !r.is_pb;}).sort(function(a,b){return (b.kj||0)-(a.kj||0);});
+    return pbs.concat(rest).slice(0,3);
+  }
   var off=null,started=false;
   function load(){
     fetch(ENDPOINT,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(j){
-      var fresh=Array.isArray(j.replays)?j.replays:[];
-      if(started&&fresh.length>rides.length&&rides.length&&fresh[0].day_name===rides[0].day_name){rides=fresh;idx=rides.length-2;} // newest ride plays next
-      else rides=fresh;
+      rides=pick(Array.isArray(j.replays)?j.replays:[]);
       if(!started){started=true;playRide();}
       if(off){off.remove();off=null;}
     }).catch(function(){if(!off){off=document.createElement('div');off.className='offline';off.textContent='Reconnecting…';document.body.append(off);}if(!started)setTimeout(load,10000);});
