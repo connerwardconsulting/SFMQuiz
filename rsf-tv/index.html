@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SmartFit RSF Live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+<style>
+:root{--font-anthropic-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-anthropic-serif:'Source Serif 4',Georgia,serif;--cds-radius:14px;--cds-pad-lg:20px;--cds-gap-xl:28px;--cds-gap-md:14px;--cds-gap-sm:8px;--cds-gap-xs:4px;--cds-font-size-caption:13px;--cds-text-secondary:#5C6052;--cds-chart-axis:#cfc8b8}
+html,body{margin:0;padding:0;background:#F6F1E7}
+body{-webkit-font-smoothing:antialiased}
+.vl-offline{position:fixed;right:16px;bottom:12px;font:12px var(--font-anthropic-sans);color:#9b2c2c;background:#fff;border:1px solid #e6e0d2;border-radius:8px;padding:6px 10px}
+
+.vl{--vl-arx:#56662A;--vl-arx-tint:#EEF1E2;--vl-vasper:#1F5F99;--vl-vasper-tint:#E3EEF8;--color-fg:#1E211A;--color-fg-muted:#5C6052;--color-panel:#FFFFFF;--color-border-line:#E6E0D2;--color-ok:#2E7D3A;--cds-chart-grid:#EDE7DA;background:#F6F1E7;padding:3vh 3vw;min-height:100vh;box-sizing:border-box}
+.vl-card{box-shadow:0 1px 2px rgba(30,33,26,0.06)}
+.vl-card.vl-arx{border-top:6px solid var(--vl-arx)}
+.vl-card.vl-vasper{border-top:6px solid var(--vl-vasper)}
+.vl-arx .vl-h2,.vl-arx .vl-big{color:var(--vl-arx)}
+.vl-vasper .vl-h2,.vl-vasper .vl-big{color:var(--vl-vasper)}
+.vl-arx .vl-item{background:var(--vl-arx-tint);border:0;border-radius:var(--cds-radius);padding:1.2vh 1vw}
+.vl-vasper .vl-item{background:var(--vl-vasper-tint);border:0;border-radius:var(--cds-radius);padding:1.2vh 1vw}
+.vl-arx .vl-item:first-child,.vl-vasper .vl-item:first-child{padding-top:1.2vh}
+.vl-arx .vl-bar-track{background:var(--vl-arx-tint)}
+.vl-vasper .vl-bar-track{background:var(--vl-vasper-tint)}
+.vl-take b[data-source="arx_today"]{color:var(--vl-arx)}
+.vl-take b[data-source="today"]{color:var(--vl-vasper)}
+.vl-unit{color:inherit;opacity:0.7}
+.vl{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:2.2vh}
+.vl-head h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(22px,4.2vh,56px);margin:0;line-height:1.1}
+.vl-take{font-size:clamp(14px,2.5vh,32px);color:var(--color-fg-muted);margin:0.8vh 0 0}
+.vl-take b{color:var(--color-fg);font-weight:500;font-variant-numeric:tabular-nums}
+.vl-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:2vh}
+.vl-three{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2vh}
+.vl-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:clamp(12px,2.2vh,28px);min-width:0}
+.vl-h2{font-size:clamp(15px,2.6vh,32px);font-weight:500;margin:0 0 1.4vh}
+.vl-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1.6vh}
+@media (min-width:1000px){.vl-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.vl-label{font-size:clamp(11px,1.75vh,21px);color:var(--color-fg-muted);margin:0}
+.vl-big{display:block;font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,6.2vh,84px);line-height:1.05;font-variant-numeric:tabular-nums;margin:0.4vh 0 0;min-height:1.05em;white-space:nowrap}
+.vl-unit{font-family:var(--font-anthropic-sans);font-size:0.38em;color:var(--color-fg-muted);margin-left:0.2em}
+.vl-list{display:flex;flex-direction:column;gap:1.4vh}
+.vl-item{border-top:1px solid var(--color-border-line);padding-top:1.2vh}
+.vl-item:first-child{border-top:0;padding-top:0}
+.vl-name{font-size:clamp(14px,2.5vh,30px);font-weight:500;margin:0;line-height:1.2}
+.vl-sub{font-size:clamp(11px,1.7vh,20px);color:var(--color-fg-muted);margin:0.3vh 0 0;font-variant-numeric:tabular-nums}
+.vl-up{color:var(--color-ok);font-weight:500}
+.vl-bar-row{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;align-items:center;gap:1vw}
+.vl-bar-track{height:clamp(10px,1.8vh,22px);border-radius:999px;background:var(--cds-chart-grid);overflow:hidden}
+.vl-bar{height:100%;border-radius:999px}
+.vl-count{font-size:clamp(13px,2.2vh,26px);font-variant-numeric:tabular-nums;min-width:2.5ch;text-align:right}
+.vl-pb-total{font-size:clamp(48px,11vh,150px);color:var(--color-fg)}
+.vl-pb-split{display:flex;gap:2vw;flex-wrap:wrap;margin:0.6vh 0}
+.vl-pb-line{margin:0;font-size:clamp(14px,2.4vh,30px);color:var(--color-fg-muted)}
+.vl-pb-line.vl-arx .vl-pb-n{color:var(--vl-arx)}
+.vl-pb-line.vl-vasper .vl-pb-n{color:var(--vl-vasper)}
+.vl-pb-n{font-family:var(--font-anthropic-serif);font-size:1.5em;font-variant-numeric:tabular-nums;margin-right:0.2em}
+.vl-card.vl-pbs{border-top:6px solid var(--color-fg)}
+.vl-hof-row{display:flex;justify-content:space-between;align-items:baseline;gap:1vw;border-top:1px solid var(--color-border-line);padding-top:1vh}
+.vl-hof-row:first-child{border-top:0;padding-top:0}
+.vl-hof-val{font-family:var(--font-anthropic-serif);font-size:clamp(20px,3.6vh,46px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.vl-hof-row.arx .vl-hof-val{color:var(--vl-arx)}
+.vl-hof-row.vasper .vl-hof-val{color:var(--vl-vasper)}
+.vl-h2-sub{font-weight:400;color:var(--color-fg-muted);font-size:0.75em;margin-left:0.5em}
+.vl-hof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:3vw}
+.vl-hof-h{font-size:clamp(14px,2.3vh,28px);font-weight:500;margin:0 0 1vh;color:var(--color-fg)}
+table.vl-hof{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.vl-hof th{font-size:clamp(11px,1.6vh,19px);color:var(--color-fg-muted);font-weight:500;text-align:right;padding:0.6vh 0.6vw;border-bottom:1px solid var(--color-border-line)}
+.vl-hof th:first-child,.vl-hof td:first-child{text-align:left}
+.vl-hof td{font-size:clamp(14px,2.6vh,32px);text-align:right;padding:0.7vh 0.6vw;border-bottom:1px solid var(--color-border-line)}
+.vl-hof td:not(:first-child){font-family:var(--font-anthropic-serif);color:var(--vl-arx)}
+.vl-hof td:first-child{color:var(--color-fg-muted);font-size:clamp(12px,2vh,24px)}
+.vl-star{color:#B8862B;font-family:var(--font-anthropic-sans);font-size:0.7em;margin-right:0.3em;vertical-align:0.15em}
+.vl-progress{margin-top:1.4vh}
+.vl-loop-src,.vl-loop-clone{display:flex;flex-direction:column;gap:2.2vh}
+.vl-foot{font-size:clamp(10px,1.4vh,16px);color:var(--color-fg-muted);margin:0}
+</style>
+</head>
+<body>
+<div class="vl">
+<div class="vl-loop-src" id="loop-src">
+  <header class="vl-head" id="header">
+    <h1>Today at Rancho Santa Fe</h1>
+    <p class="vl-take" id="takeaway"><b data-draw="t-arx" data-source="arx_today" data-field="workouts_today" data-row="0">—</b> members trained on ARX and <b data-draw="t-vasper" data-source="today" data-field="sessions_today" data-row="0">—</b> Vasper rides were logged, with <b data-draw="t-pbs" data-source="pbs_total">—</b> personal bests so far.</p>
+  </header>
+
+  <section class="vl-two" id="totals">
+    <div class="vl-card vl-arx" id="arx-panel" data-embeddable>
+      <h2 class="vl-h2">ARX strength</h2>
+      <div class="vl-tiles">
+        <div><p class="vl-label">Workouts today</p><span class="vl-big" data-draw="a-workouts" data-source="arx_today" data-field="workouts_today" data-row="0" data-fetchpriority="high"></span></div>
+        <div><p class="vl-label">Sets completed</p><span class="vl-big" data-draw="a-sets" data-source="arx_today" data-field="sets_today" data-row="0"></span></div>
+        <div><p class="vl-label">Highest force</p><span class="vl-big"><span data-draw="a-force" data-source="arx_today" data-field="top_force_lb" data-row="0"></span><span class="vl-unit">lb</span></span></div>
+        <div><p class="vl-label">Total output</p><span class="vl-big" data-draw="a-output" data-source="arx_today" data-field="output_today" data-row="0"></span></div>
+        <div><p class="vl-label">Reps completed</p><span class="vl-big" data-draw="a-reps" data-source="arx_today" data-field="reps_today" data-row="0"></span></div>
+        <div><p class="vl-label">Minutes under load</p><span class="vl-big" data-draw="a-tul" data-source="arx_today" data-field="minutes_under_load" data-row="0"></span></div>
+      </div>
+    </div>
+    <div class="vl-card vl-vasper" id="vasper-panel" data-embeddable>
+      <h2 class="vl-h2">Vasper</h2>
+      <div class="vl-tiles">
+        <div><p class="vl-label">Workouts today</p><span class="vl-big" data-draw="v-workouts" data-source="today" data-field="sessions_today" data-row="0" data-fetchpriority="high"></span></div>
+        <div><p class="vl-label">Avg sprint score</p><span class="vl-big"><span data-draw="v-score" data-source="today" data-field="score_pct_today" data-row="0"></span><span class="vl-unit">%</span></span></div>
+        <div><p class="vl-label">Highest wattage</p><span class="vl-big"><span data-draw="v-peak" data-source="today" data-field="peak_watts_today" data-row="0"></span><span class="vl-unit">W</span></span></div>
+        <div><p class="vl-label">Minutes trained</p><span class="vl-big" data-draw="v-minutes" data-source="today" data-field="minutes_today" data-row="0"></span></div>
+        <div><p class="vl-label">Energy output</p><span class="vl-big"><span data-draw="v-kj" data-source="today" data-field="kj_today" data-row="0"></span><span class="vl-unit">kJ</span></span></div>
+        <div><p class="vl-label">Time between the lines</p><span class="vl-big"><span data-draw="v-band" data-source="today" data-field="in_band_today" data-row="0"></span><span class="vl-unit">%</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="vl-three" id="highlights">
+    <div class="vl-card vl-pbs" id="pbs-today" data-embeddable>
+      <h2 class="vl-h2">Personal bests today</h2>
+      <span class="vl-big vl-pb-total" data-draw="pb-total" data-source="pbs_total"></span>
+      <div class="vl-pb-split">
+        <p class="vl-pb-line vl-arx"><span class="vl-pb-n" data-draw="pb-arx" data-source="arx_today" data-field="pbs_today" data-row="0">—</span> on ARX</p>
+        <p class="vl-pb-line vl-vasper"><span class="vl-pb-n" data-draw="pb-vasper" data-source="today" data-field="pbs_today" data-row="0">—</span> on Vasper</p>
+      </div>
+      <p class="vl-sub">Members who beat their own record</p>
+    </div>
+    <div class="vl-card vl-pbs" id="pb-month" data-embeddable>
+      <h2 class="vl-h2">Personal bests in <span data-draw="month-name" data-source="streak" data-field="month_name" data-row="0">—</span></h2>
+      <span class="vl-big vl-pb-total" data-draw="month-pbs" data-source="streak" data-field="month_pbs" data-row="0"></span>
+      <p class="vl-pb-line">SmartFit members getting stronger, together</p>
+    </div>
+    <div class="vl-card vl-pbs" id="pb-streak" data-embeddable>
+      <h2 class="vl-h2">Personal best streak</h2>
+      <span class="vl-big vl-pb-total" data-draw="streak-days" data-source="streak" data-field="streak_days" data-row="0"></span>
+      <p class="vl-pb-line">training days in a row with at least one new personal best</p>
+      <p class="vl-sub"><span data-draw="streak-pbs" data-source="streak" data-field="streak_pbs" data-row="0">—</span> personal bests in that run</p>
+    </div>
+    <div class="vl-card vl-arx" id="arx-protocols" data-embeddable>
+      <h2 class="vl-h2">ARX protocols today</h2>
+      <div class="vl-list" data-draw="arx-protocol-bars" data-source="arx_protocols"></div>
+      <p class="vl-sub">Members per protocol</p>
+    </div>
+    <div class="vl-card vl-vasper" id="protocols" data-embeddable>
+      <h2 class="vl-h2">Most popular Vasper protocols</h2>
+      <div class="vl-list" data-draw="protocol-bars" data-source="protocols"></div>
+      <p class="vl-sub">Rides in the last 30 days</p>
+    </div>
+    <div class="vl-card vl-vasper" id="vasper-records" data-embeddable>
+      <h2 class="vl-h2">Vasper records</h2>
+      <p class="vl-label">Highest peak power</p>
+      <span class="vl-big"><span data-draw="vr-watts" data-source="vrec" data-field="peak_watts" data-row="0">—</span><span class="vl-unit">W</span></span>
+      <p class="vl-label">Most energy in one ride</p>
+      <span class="vl-big"><span data-draw="vr-kj" data-source="vrec" data-field="top_kj" data-row="0">—</span><span class="vl-unit">kJ</span></span>
+    </div>
+  </section>
+
+  <section class="vl-card vl-arx" id="hall-of-fame" data-embeddable>
+    <h2 class="vl-h2">Hall of Fame <span class="vl-h2-sub">eccentric force ÷ body weight</span></h2>
+    <div class="vl-hof-grid">
+      <div>
+        <h3 class="vl-hof-h">Women</h3>
+        <table class="vl-hof" data-source="hof" data-row-key="key">
+          <thead><tr><th data-field="age_group">Age</th><th data-field="leg_press">Leg press</th><th data-field="horizontal_press">Horizontal press</th><th data-field="pulldown">Pulldown</th><th data-field="row">Row</th></tr></thead>
+          <tbody data-draw="hof-women"></tbody>
+        </table>
+      </div>
+      <div>
+        <h3 class="vl-hof-h">Men</h3>
+        <table class="vl-hof" data-source="hof" data-row-key="key">
+          <thead><tr><th data-field="age_group">Age</th><th data-field="leg_press">Leg press</th><th data-field="horizontal_press">Horizontal press</th><th data-field="pulldown">Pulldown</th><th data-field="row">Row</th></tr></thead>
+          <tbody data-draw="hof-men"></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="vl-sub">All-time studio records. A 2.0 means the member controlled twice their own body weight. <span class="vl-star">★</span> Staff record.</p>
+  </section>
+
+  <section class="vl-two" id="running-totals">
+    <div class="vl-card vl-arx" id="arx-total" data-embeddable>
+      <h2 class="vl-h2">ARX total output</h2>
+      <span class="vl-big" data-draw="tot-arx" data-source="totals" data-field="arx_output_total" data-row="0"></span>
+      <p class="vl-sub">Next milestone <span data-draw="ms-arx" data-source="totals" data-field="arx_next" data-row="0">—</span>, <span data-draw="go-arx" data-source="totals" data-field="arx_to_go" data-row="0">—</span> to go</p>
+      <div class="vl-bar-track vl-progress"><div class="vl-bar" data-draw="bar-arx" data-source="totals"></div></div>
+    </div>
+    <div class="vl-card vl-vasper" id="vasper-total" data-embeddable>
+      <h2 class="vl-h2">Vasper total energy</h2>
+      <span class="vl-big"><span data-draw="tot-vasper" data-source="totals" data-field="vasper_kj_total" data-row="0"></span><span class="vl-unit">kJ</span></span>
+      <p class="vl-sub">Next milestone <span data-draw="ms-vasper" data-source="totals" data-field="vasper_next" data-row="0">—</span> kJ, <span data-draw="go-vasper" data-source="totals" data-field="vasper_to_go" data-row="0">—</span> kJ to go</p>
+      <div class="vl-bar-track vl-progress"><div class="vl-bar" data-draw="bar-vasper" data-source="totals"></div></div>
+    </div>
+  </section>
+
+  <p class="vl-foot">Personal best means a member beat their own earlier record on that movement or metric; first sessions don't count. Updates every minute, last at <span data-draw="clock">—</span>.</p>
+</div>
+<div class="vl-loop-clone" data-draw="loop-clone" aria-hidden="true" hidden></div>
+<span data-draw="autoscroll"></span>
+</div>
+
+<script>
+(function(){
+  var ENDPOINT='https://hxriayzctfkbuelaumcy.supabase.co/functions/v1/rsf-tv';
+  var fmt=new Intl.NumberFormat('en-US');
+  var D={};
+  function row(src){var a=D[src];return Array.isArray(a)&&a.length?a[0]:null;}
+  function num(v){return (v===null||v===undefined||v==='')?'—':fmt.format(+v);}
+  function setDraw(name,text,root){(root||document).querySelectorAll('[data-draw="'+name+'"]').forEach(function(el){el.textContent=text;});}
+  var NUMS={'t-arx':['arx_today','workouts_today'],'t-vasper':['today','sessions_today'],
+    'a-workouts':['arx_today','workouts_today'],'a-sets':['arx_today','sets_today'],'a-force':['arx_today','top_force_lb'],'a-output':['arx_today','output_today'],'a-reps':['arx_today','reps_today'],'a-tul':['arx_today','minutes_under_load'],
+    'v-workouts':['today','sessions_today'],'v-score':['today','score_pct_today'],'v-peak':['today','peak_watts_today'],'v-minutes':['today','minutes_today'],'v-kj':['today','kj_today'],'v-band':['today','in_band_today'],
+    'pb-arx':['arx_today','pbs_today'],'pb-vasper':['today','pbs_today'],
+    'month-pbs':['streak','month_pbs'],'streak-days':['streak','streak_days'],'streak-pbs':['streak','streak_pbs'],
+    'tot-arx':['totals','arx_output_total'],'ms-arx':['totals','arx_next'],'go-arx':['totals','arx_to_go'],
+    'tot-vasper':['totals','vasper_kj_total'],'ms-vasper':['totals','vasper_next'],'go-vasper':['totals','vasper_to_go'],
+    'vr-watts':['vrec','peak_watts'],'vr-kj':['vrec','top_kj']};
+  function bars(name,src,label,count,color,empty){
+    document.querySelectorAll('[data-draw="'+name+'"]').forEach(function(el){
+      el.replaceChildren();
+      var d=D[src]||[];
+      if(!d.length){var p=document.createElement('p');p.className='vl-sub';p.textContent=empty;el.append(p);return;}
+      var max=Math.max.apply(null,d.map(function(r){return +r[count];}))||1;
+      d.forEach(function(r){
+        var rowEl=document.createElement('div');rowEl.className='vl-bar-row';
+        var n=document.createElement('span');n.className='vl-name';n.textContent=r[label];
+        var tr=document.createElement('div');tr.className='vl-bar-track';
+        var b=document.createElement('div');b.className='vl-bar';b.style.width=(100*(+r[count])/max)+'%';b.style.background=color;tr.append(b);
+        var c=document.createElement('span');c.className='vl-count';c.textContent=fmt.format(+r[count]);
+        rowEl.append(n,tr,c);el.append(rowEl);
+      });
+    });
+  }
+  function hof(sex){
+    document.querySelectorAll('[data-draw="hof-'+sex.toLowerCase()+'"]').forEach(function(el){
+      el.replaceChildren();
+      var rows=(D.hof||[]).filter(function(r){return r.sex===sex;}).sort(function(a,b){return (+a.ord)-(+b.ord);});
+      rows.forEach(function(r){
+        var tr=document.createElement('tr');
+        function cell(v,ratio,staff){var td=document.createElement('td');td.textContent=(v===null||v===undefined||v==='')?'—':(ratio?(+v).toFixed(2)+'×':v);if(staff===true||staff==='true'){var s=document.createElement('span');s.className='vl-star';s.textContent='★';td.prepend(s);}return td;}
+        tr.append(cell(r.age_group),cell(r.leg_press,1,r.leg_press_staff),cell(r.horizontal_press,1,r.horizontal_press_staff),cell(r.pulldown,1,r.pulldown_staff),cell(r.row,1,r.row_staff));
+        el.append(tr);
+      });
+    });
+  }
+  function render(){
+    Object.keys(NUMS).forEach(function(k){var r=row(NUMS[k][0]);setDraw(k,num(r?r[NUMS[k][1]]:null));});
+    var a=row('arx_today'),v=row('today');
+    setDraw('t-pbs',(a||v)?fmt.format((+(a&&a.pbs_today)||0)+(+(v&&v.pbs_today)||0)):'—');
+    setDraw('pb-total',(a||v)?fmt.format((+(a&&a.pbs_today)||0)+(+(v&&v.pbs_today)||0)):'—');
+    var s=row('streak');setDraw('month-name',s&&s.month_name?s.month_name:'this month');
+    var t=row('totals');
+    ['arx','vasper'].forEach(function(k){document.querySelectorAll('[data-draw="bar-'+k+'"]').forEach(function(el){el.style.width=Math.max(0,Math.min(100,t?+t[k+'_pct']:0))+'%';el.style.background='var(--vl-'+k+')';});});
+    bars('protocol-bars','protocols','workout','rides','var(--vl-vasper)','No rides in the last 30 days.');
+    bars('arx-protocol-bars','arx_protocols','protocol','workouts','var(--vl-arx)','No ARX workouts yet today.');
+    hof('Women');hof('Men');
+    setDraw('clock',new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}));
+    refreshClone();
+  }
+  function refreshClone(){
+    var src=document.getElementById('loop-src'),clone=document.querySelector('.vl-loop-clone');
+    if(!src||!clone)return;
+    var c=src.cloneNode(true);c.removeAttribute('id');
+    c.querySelectorAll('[id]').forEach(function(n){n.removeAttribute('id');});
+    clone.replaceChildren.apply(clone,Array.prototype.slice.call(c.childNodes));
+  }
+  var off=null;
+  function load(){
+    fetch(ENDPOINT,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(j){
+      D=j;render();if(off){off.remove();off=null;}
+    }).catch(function(){
+      if(!off){off=document.createElement('div');off.className='vl-offline';off.textContent='Reconnecting…';document.body.append(off);}
+    });
+  }
+  load();setInterval(load,60000);
+  // Seamless loop scroll on wide screens when content is taller than the screen
+  var acc=0;
+  setInterval(function(){
+    var src=document.getElementById('loop-src'),clone=document.querySelector('.vl-loop-clone');
+    if(!src||!clone)return;
+    var active=window.innerWidth>=1000&&src.offsetHeight>window.innerHeight+4;
+    if(clone.hidden===active)clone.hidden=!active;
+    if(!active)return;
+    var sc=document.scrollingElement;
+    var loopH=clone.getBoundingClientRect().top-src.getBoundingClientRect().top;
+    var srcTop=src.getBoundingClientRect().top+sc.scrollTop;
+    acc+=0.9;var step=Math.floor(acc);acc-=step;sc.scrollTop+=step;
+    if(loopH>0&&sc.scrollTop>=srcTop+loopH)sc.scrollTop-=loopH;
+  },33);
+  // Reload once a day at 3am to pick up page updates
+  setInterval(function(){var d=new Date();if(d.getHours()===3&&d.getMinutes()===0)location.reload();},60000);
+})();
+</script>
+</body>
+</html>
