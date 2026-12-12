@@ -12,7 +12,7 @@
 :root{--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Source Serif 4',Georgia,serif;--bg:#0E2A45;--bg2:#123756;--ink:#F3F7FB;--muted:#9DB6CE;--line:rgba(243,247,251,.14);--v:#5FA8E8;--v2:#9CCBF3;--gold:#E2B04F;--gold-ink:#F6DFA9;--ok:#7BD389}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
 body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
-.stage{position:absolute;inset:0;padding:3.2vh 3vw;box-sizing:border-box;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:2.2vh;background:radial-gradient(120% 90% at 20% 0%,var(--bg2) 0%,var(--bg) 60%)}
+.stage{position:absolute;inset:0;padding:3.2vh 3vw 5.2vh;box-sizing:border-box;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:2.2vh;background:radial-gradient(120% 90% at 20% 0%,var(--bg2) 0%,var(--bg) 60%)}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:2vw}
 .kicker{margin:0;color:var(--v2);font-size:clamp(14px,2.4vh,30px);font-weight:500;letter-spacing:.02em}
 .proto{margin:.4vh 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(30px,7vh,96px);line-height:1}
@@ -38,7 +38,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 .st .n small{font-family:var(--sans);font-size:.36em;color:var(--muted);margin-left:.2em}
 .prog{height:.8vh;background:var(--line);border-radius:999px;overflow:hidden;margin-top:1.2vh;grid-column:1/-1}
 .prog i{display:block;height:100%;width:0;background:var(--v)}
-.note{position:absolute;left:3vw;bottom:1.2vh;font-size:clamp(10px,1.4vh,17px);color:var(--muted)}
+.note{position:absolute;left:3vw;bottom:1.4vh;margin:0;font-size:clamp(10px,1.4vh,17px);color:var(--muted)}
 /* summary card */
 .summary{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(14,42,69,.92);opacity:0;pointer-events:none;transition:opacity .7s}
 .summary.on{opacity:1}
@@ -73,7 +73,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
   <div class="stats">
     <div class="st"><p class="l">Energy</p><div class="n"><span id="s-kj">0</span><small>kJ</small></div></div>
     <div class="st"><p class="l">Peak so far</p><div class="n"><span id="s-peak">0</span><small>W</small></div></div>
-    <div class="st"><p class="l">Sprint score</p><div class="n"><span id="s-score">—</span><small>%</small></div></div>
+    <div class="st"><p class="l">Average sprint</p><div class="n"><span id="s-score">—</span><small>W</small></div></div>
     <div class="st"><p class="l">Time between the lines</p><div class="n"><span id="s-band">—</span><small>%</small></div></div>
     <div class="prog"><i id="prog"></i></div>
   </div>
@@ -128,7 +128,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
       }
       // nudge so mean matches avg and max matches peak
       var m=arr.reduce(function(a,b){return a+b;},0)/n,off=s.avg-m;arr=arr.map(function(v){return v+off;});
-      var mx=Math.max.apply(null,arr),mi=arr.indexOf(mx);arr[mi]=s.peak;
+      arr=arr.map(function(v){return Math.min(v,s.peak*0.985);});var mx=Math.max.apply(null,arr),mi=arr.indexOf(mx);arr[mi]=s.peak;
       arr.forEach(function(v){pts.push(Math.max(0,v));});
       segs.push({a:start,b:pts.length,s:s,k:k});
       if(k<sp.length-1)push(Math.round(REC*SPS),function(x){return base*(1.15-0.3*x)+(R()-.5)*base*0.15;});
@@ -197,7 +197,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
       draw(T,upto);
       var w=T.pts[upto]||0;$('watts').textContent=fmt.format(Math.round(w));
       for(var i=0;i<=upto;i++)if(T.pts[i]>peak)peak=T.pts[i];
-      $('s-peak').textContent=fmt.format(Math.round(Math.min(peak,r.peak_w||peak)));
+      $('s-peak').textContent=fmt.format(Math.round(peak));
       $('s-kj').textContent=fmt.format(Math.round((r.kj||0)*p));
       $('prog').style.width=(p*100)+'%';
       var cur=null,doneN=0;
@@ -214,10 +214,10 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
       if(doneN>0){
         var done=T.segs.slice(0,doneN);
         $('s-band').textContent=Math.round(done.reduce(function(a,g){return a+(+g.s.band||0);},0)/doneN);
-        $('s-score').textContent=Math.round((r.score_pct||0)*doneN/T.segs.length);
+        $('s-score').textContent=fmt.format(Math.round(done.reduce(function(a,g){return a+(+g.s.avg||0);},0)/doneN));
       }
       if(p<1){anim=requestAnimationFrame(frame);return;}
-      $('s-score').textContent=r.score_pct==null?'—':r.score_pct;$('s-band').textContent=r.in_band==null?'—':r.in_band;
+      $('s-score').textContent=r.work_w==null?'—':fmt.format(r.work_w);$('s-band').textContent=r.in_band==null?'—':r.in_band;
       summary(r);
     })(t0);
   }
