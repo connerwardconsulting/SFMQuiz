@@ -10,12 +10,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
 <style>
 :root{--font-anthropic-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-anthropic-serif:'Source Serif 4',Georgia,serif;--cds-radius:14px;--cds-pad-lg:20px;--cds-gap-xl:28px;--cds-gap-md:14px;--cds-gap-sm:8px;--cds-gap-xs:4px;--cds-font-size-caption:13px;--cds-text-secondary:#5C6052;--cds-chart-axis:#cfc8b8}
-html,body{margin:0;padding:0;background:#F6F1E7}
+html,body{margin:0;padding:0;background:#1B1F15}
 body{-webkit-font-smoothing:antialiased}
-.vl-offline{position:fixed;right:16px;bottom:12px;font:12px var(--font-anthropic-sans);color:#9b2c2c;background:#fff;border:1px solid #e6e0d2;border-radius:8px;padding:6px 10px}
+.vl-offline{position:fixed;right:16px;bottom:12px;font:12px var(--font-anthropic-sans);color:#ffb4b4;background:#262B1E;border:1px solid #3A4030;border-radius:8px;padding:6px 10px}
 
-.vl{--vl-arx:#56662A;--vl-arx-tint:#EEF1E2;--vl-vasper:#1F5F99;--vl-vasper-tint:#E3EEF8;--color-fg:#1E211A;--color-fg-muted:#5C6052;--color-panel:#FFFFFF;--color-border-line:#E6E0D2;--color-ok:#2E7D3A;--cds-chart-grid:#EDE7DA;background:#F6F1E7;padding:3vh 3vw;min-height:100vh;box-sizing:border-box}
-.vl-card{box-shadow:0 1px 2px rgba(30,33,26,0.06)}
+.vl{--vl-arx:#C3D17F;--vl-arx-tint:#3A4229;--vl-vasper:#8EC3F0;--vl-vasper-tint:#23384D;--color-fg:#F4EEE1;--color-fg-muted:#BDB6A3;--color-panel:#262B1E;--color-border-line:#3A4030;--color-ok:#8FD49A;--cds-chart-grid:#3A4030;background:#1B1F15;padding:3vh 3vw;min-height:100vh;box-sizing:border-box}
+.vl-card{box-shadow:none}
 .vl-card.vl-arx{border-top:6px solid var(--vl-arx)}
 .vl-card.vl-vasper{border-top:6px solid var(--vl-vasper)}
 .vl-arx .vl-h2,.vl-arx .vl-big{color:var(--vl-arx)}
@@ -57,7 +57,7 @@ body{-webkit-font-smoothing:antialiased}
 .vl-pb-line.vl-arx .vl-pb-n{color:var(--vl-arx)}
 .vl-pb-line.vl-vasper .vl-pb-n{color:var(--vl-vasper)}
 .vl-pb-n{font-family:var(--font-anthropic-serif);font-size:1.5em;font-variant-numeric:tabular-nums;margin-right:0.2em}
-.vl-card.vl-pbs{border-top:6px solid var(--color-fg)}
+.vl-card.vl-pbs{border-top:6px solid #D9B45E}
 .vl-hof-row{display:flex;justify-content:space-between;align-items:baseline;gap:1vw;border-top:1px solid var(--color-border-line);padding-top:1vh}
 .vl-hof-row:first-child{border-top:0;padding-top:0}
 .vl-hof-val{font-family:var(--font-anthropic-serif);font-size:clamp(26px,4.7vh,59.8px);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -72,7 +72,7 @@ table.vl-hof{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nu
 .vl-hof td{font-size:clamp(21px,3.9vh,48px);text-align:right;padding:0.7vh 0.6vw;border-bottom:1px solid var(--color-border-line)}
 .vl-hof td:not(:first-child){font-family:var(--font-anthropic-serif);color:var(--vl-arx)}
 .vl-hof td:first-child{color:var(--color-fg-muted);font-size:clamp(18px,3vh,36px)}
-.vl-star{color:#B8862B;font-family:var(--font-anthropic-sans);font-size:0.7em;margin-right:0.3em;vertical-align:0.15em}
+.vl-star{color:#D9B45E;font-family:var(--font-anthropic-sans);font-size:0.7em;margin-right:0.3em;vertical-align:0.15em}
 .vl-progress{margin-top:1.4vh}
 .vl-loop-src,.vl-loop-clone{display:flex;flex-direction:column;gap:2.2vh}
 .vl-foot{font-size:clamp(15px,2.1vh,24px);color:var(--color-fg-muted);margin:0}
