@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your Availability · SmartFit Method</title>
+<style>
+:root{--bg:#f5f2ec;--panel:#fff;--panel2:#ece7de;--ink:#1c1a17;--muted:#6b645b;--line:#ddd6ca;--acc:#d7601d;--acc-ink:#b24c10;--acc-soft:#fbe9e1;--good:#1f7a45;--good-soft:#e3f2e8;--bad:#c0281c;--bad-soft:#fbe6e3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:20px max(4vw,16px) 110px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0 18px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.brand{font-weight:800;letter-spacing:.02em;font-size:14px}.brand span{color:var(--acc-ink)}
+.who{font-size:14px;color:var(--muted);text-align:right}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px}
+h2{font-size:21px;line-height:1.2;margin:0 0 6px;display:flex;gap:10px;align-items:center}
+h2 .n{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc-ink);font-size:15px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);min-height:48px}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 18px;min-height:48px;cursor:pointer;background:var(--acc);color:#fff}
+button.ghost{background:var(--panel2);color:var(--ink)}
+button.link{background:none;color:var(--acc-ink);padding:8px 0;min-height:0}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin:16px 0}
+.row{display:grid;gap:8px;align-items:end;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
+.row.nv{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 40px}
+.row.aw{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px}
+.row label{margin:0 0 4px;font-size:12.5px;color:var(--muted)}
+.row .full{grid-column:1/-1}
+.allday{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;margin:0}
+.allday input{width:20px;height:20px;min-height:0;accent-color:var(--acc)}
+.x{background:var(--panel2);color:var(--ink);padding:0;width:40px;min-height:40px;font-size:20px;line-height:1}
+.grid{width:100%;border-collapse:separate;border-spacing:4px;margin:6px -4px 0}
+.grid th{font-size:12.5px;color:var(--muted);font-weight:600;text-align:center;padding:2px}
+.grid th.d{text-align:left;color:var(--ink);font-size:14.5px;width:84px}
+.grid td{padding:0}
+.cell{width:100%;min-height:44px;padding:6px 2px;font-size:14px;border-radius:9px;background:var(--bg);color:var(--muted);border:1px dashed var(--line);font-weight:600}
+.cell.Prefer{background:var(--good);color:#fff;border:1px solid var(--good)}
+.cell.Yes{background:var(--good-soft);color:var(--good);border:1px solid #b8dcc5}
+.cell.No{background:var(--panel2);color:var(--ink);border:1px solid var(--line);text-decoration:line-through}
+.cell.miss{border:1px solid var(--bad);background:var(--bad-soft)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px;font-size:13.5px}
+.legend span{padding:4px 10px;border-radius:999px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.intro{background:var(--acc-soft);border-radius:12px;padding:12px 14px;margin:0 0 6px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(245,242,236,.96);border-top:1px solid var(--line);padding:12px max(4vw,16px);display:flex;justify-content:center;gap:12px;align-items:center}
+.bar .inner{max-width:720px;width:100%;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.err{color:var(--bad);font-weight:600;margin-top:10px}
+.ok{background:var(--good-soft);border-radius:14px;padding:18px}
+.who-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
+.who-btn{background:var(--panel);color:var(--ink);border:1px solid var(--line);font-size:18px;min-height:64px}
+.who-btn:hover{border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.chip{background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:600;min-height:44px;padding:8px 14px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip.cant.on{background:var(--bad);border-color:var(--bad)}
+.wk{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 4px}
+.wk td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.wk td:first-child{font-weight:700;width:110px}
+.dayrow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.dayrow b{font-size:15px}
+.dayrow .chips{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.dayrow .chip{min-height:44px;padding:6px 4px;font-size:14px}
+.dayrow .chip small{display:block;font-weight:500;font-size:11.5px;opacity:.85}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;font-weight:500}
+.opt b{display:block;font-size:16.5px}
+.opt span{font-size:14.5px;color:var(--muted)}
+.ack{display:flex;gap:10px;align-items:flex-start;background:var(--warn-soft,#fbf1d9);border:1px solid #e8d29a;border-radius:12px;padding:12px 14px;margin:-2px 0 10px;font-weight:600;font-size:15px;cursor:pointer}
+.ack input{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 0;accent-color:var(--acc)}
+.opt.on{border:2px solid var(--acc);background:var(--acc-soft)}
+.hidden{display:none!important}
+.hp{position:absolute;left:-9999px}
+@media (max-width:420px){.row.nv{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px}.row.nv .dsel{grid-column:1/-1}.grid th.d{width:64px;font-size:13.5px}.cell{font-size:12.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand">SMARTFIT <span>METHOD</span></div><div class="who" id="who"></div></header>
+
+  <section id="vStart">
+    <h1>Your availability</h1>
+    <p>Four quick questions so we can plan your shifts from January on. Your current shifts stay in Connecteam, where you accept or decline them.</p>
+    <p style="font-weight:700;margin-top:18px">Tap your name</p>
+    <div class="who-list" id="whoList"></div>
+    <input class="hp" id="fWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="err" id="eStart"></div>
+  </section>
+
+  <section id="vForm" class="hidden">
+    <div class="sec" id="secWeek">
+      <h2 id="hiLine">Your week</h2>
+      <p class="muted" id="weekLabel"></p>
+      <table class="wk" id="weekTable"></table>
+      <p class="muted" id="weekTotal" style="margin:8px 0 0"></p>
+    </div>
+
+    <div class="sec">
+      <h2><span class="n">1</span>Which days could you open at 6am?</h2>
+      <p class="muted" id="openHelp">Opens run 6am to 12pm. Tap every day you could do.</p>
+      <div class="chips" id="openChips"></div>
+    </div>
+
+    <div class="sec">
+      <h2><span class="n">2</span>Which shifts can you absolutely not work?</h2>
+      <p class="muted" id="cantHelp">Only the ones you can never do, every week (another job, school, family). Tap to mark.</p>
+      <div id="cantGrid"></div>
+    </div>
+
+    <div class="sec">
+      <h2><span class="n">3</span>How many days a week do you want to work?</h2>
+      <p class="muted" id="daysHelp"></p>
+      <div class="chips" id="dayChips"></div>
+    </div>
+
+    <div class="sec">
+      <h2><span class="n">4</span>Weekends</h2>
+      <p class="muted" id="wkHelp">We are exploring rotating weekend shifts, so weekends are shared across the team. Would you like to join the weekend rotation, keep your weekend shift, or not work weekends?</p>
+      <div class="chips" id="wkChips"></div>
+    </div>
+
+    <div class="sec hidden" id="secPersonal">
+      <h2><span class="n">5</span>A bit more for you</h2>
+      <div id="pChoice"></div>
+      <div id="pQs"></div>
+    </div>
+
+    <div class="sec">
+      <h2 style="font-size:18px">Optional</h2>
+      <label>Dates you'll be away (January to June)</label>
+      <div id="aways"></div>
+      <button class="link" id="addAway">+ Add dates</button>
+      <label for="note">Anything else we should know?</label>
+      <textarea id="note"></textarea>
+    </div>
+    <div class="err" id="eForm"></div>
+  </section>
+
+  <section id="vDone" class="hidden">
+    <div class="ok"><h1 style="font-size:28px">Thanks, <span id="dName"></span></h1><p id="dMsg">Your availability is saved.</p><p class="muted" style="margin:0">Something changed? Open this link again on this phone and update it.</p></div>
+    <div style="margin-top:16px"><button class="ghost" id="bEdit">Edit my answers</button></div>
+  </section>
+</div>
+<div class="bar hidden" id="bar"><div class="inner"><span class="muted" id="progress" style="font-size:14px"></span><button id="bSave">Save</button></div></div>
+
+<script>
+const readJson = (id, fallback) => { try { return JSON.parse(document.getElementById(id).textContent); } catch (e) { return fallback; } };
+const AV = {"key":"","weekendChoices":["Join the weekend rotation","Keep my weekend shift","No weekends"],"days":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"weekdays":["Monday","Tuesday","Wednesday","Thursday","Friday"],"shifts":{"weekday":[{"id":"open","label":"Open","time":"6am to 12pm"},{"id":"mid","label":"Mid","time":"8am to 1pm"},{"id":"close","label":"Close","time":"12 to 6pm"}],"weekend":[{"id":"weekend","label":"Weekend","time":"7:45am to 2:15pm"}]},"weekLabel":"Dec 14 to 20","trainers":[{"key":"joanna","name":"Joanna Gonzalez","short":"Joanna","studio":"Rancho Santa Fe","week":[["Monday","Open","6am to 12pm",6],["Tuesday","Close","12 to 6pm",6],["Wednesday","Close","12 to 6pm",6],["Friday","Close","12 to 6pm",6],["Sunday","Weekend","7:45am to 2:15pm",6.5]],"cant":[],"choice":{"q":"From January your rate goes to $25 an hour. Which week would you prefer?","options":[{"id":"4day","label":"4 days, about 27.5 hours","detail":"Mon, Tue, Wed and a long Friday (8am to 6pm), weekend off. About $706 a week before tax, plus one less drive (about $14 a week in gas)."},{"id":"5day","label":"5 days, about 32.5 hours","detail":"The same week plus Sunday (8am to 2pm), Saturday off. About $831 a week before tax, about $500 a month more than the 4-day week.","ack":"The extra hours come with the 6am opens. I will be on time and ready for every open, and bring full energy to every shift."},{"id":"other","label":"Something else","detail":"Tell us what would work better in the box below."}]},"questions":["Anything we should know about the long Friday or your hours?"]},{"key":"max","name":"Max Reid","short":"Max","studio":"Rancho Santa Fe","week":[["Monday","Mid","8am to 1pm",5],["Thursday","Close","12 to 6pm",6],["Friday","Mid","8am to 1pm",5],["Saturday","Weekend","7:45am to 2:15pm",6.5]],"cant":["Monday open","Thursday open","Friday close"],"choice":null,"questions":["You work at Healios on Monday and Friday afternoons. Which of those hours are fixed, and which could move to mornings so you could take the studio afternoon?"]},{"key":"sophia","name":"Sophia McHenry","short":"Sophia","studio":"Rancho Santa Fe","week":[["Monday","","8am to 2pm",6],["Wednesday","","8am to 2pm",6],["Friday","","8am to 2pm",6],["Saturday","Weekend","8am to 2pm",6]],"cant":["Tuesday open","Tuesday mid","Tuesday close","Thursday open","Thursday mid","Thursday close"],"choice":null,"questions":["Which days could you take an afternoon close (12 to 6pm)?"]},{"key":"eric","name":"Eric Johnson","short":"Eric","studio":"Rancho Santa Fe","week":[["Tuesday","Mid","8am to 1pm",5],["Thursday","Mid","8am to 1pm",5]],"cant":["Monday open","Tuesday open","Wednesday open","Thursday open","Friday open","Monday close","Tuesday close","Wednesday close","Thursday close","Friday close"],"choice":null,"questions":["Which weekdays suit you best for the 8am to 1pm shift?"]}]};
+const HOOK = 'https://hooks.airtable.com/workflows/v1/genericWebhook/appPYIjdrHQMPAkJt/wflKVYbJLq8qIC76L/wtr2FQoblhtDQ6ALQ';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const shiftLabel = id => { const s = AV.shifts.weekday.concat(AV.shifts.weekend).find(x => x.id === id); return s ? s.label.toLowerCase() + ' (' + s.time + ')' : id; };
+function buildPayload(t, st, personal) {
+  const cannot = AV.days.map(d => { const ids = st.cant.filter(x => x.indexOf(d + ' ') === 0).map(x => x.split(' ')[1]); return ids.length ? d + ': ' + ids.map(shiftLabel).join(', ') : ''; }).filter(Boolean).join('\n');
+  const opt = t.choice ? t.choice.options.find(o => o.id === st.choice) : null;
+  const pa = [];
+  if (opt) pa.push(t.choice.q + '\n' + opt.label + ' (' + opt.detail + ')' + (opt.ack && st.ack ? '\nCommitted: ' + opt.ack : ''));
+  (t.questions || []).forEach((q, i) => pa.push(q + '\n' + (personal[i] || '').trim()));
+  if (st.note && st.note.trim()) pa.push('Anything else\n' + st.note.trim());
+  return {
+    trainer: t.name, studio: t.studio,
+    currentWeek: AV.weekLabel + '\n' + t.week.map(w => w[0] + ': ' + w[2] + (w[1] ? ' (' + w[1] + ')' : '')).join('\n'),
+    canOpen: st.open.join('\n') || 'None', cannotWork: cannot, daysWanted: st.days, weekends: st.weekends,
+    personalAnswers: pa.join('\n\n'),
+    datesAway: st.away.filter(r => r.from).map(r => r.from + (r.to && r.to !== r.from ? ' to ' + r.to : '') + (r.hours ? ', ' + r.hours : ', all day')).join('\n'),
+    data: { key: t.key, open: st.open, cant: st.cant, days: st.days, weekends: st.weekends, choice: st.choice || '', ack: !!st.ack, personal, away: st.away.filter(r => r.from), note: st.note || '', submitted: new Date().toISOString() }
+  };
+}
+const isWeekday = d => AV.weekdays.indexOf(d) >= 0;
+const shiftsFor = d => isWeekday(d) ? AV.shifts.weekday : AV.shifts.weekend;
+const fmtH = h => (h % 1 ? h.toFixed(1) : String(h));
+
+let T = null, other = null, st = { open: [], cant: [], days: null, weekends: '', choice: '', ack: false, personal: [], away: [], note: '' };
+
+function show(v) { ['vStart', 'vForm', 'vDone'].forEach(x => $(x).classList.toggle('hidden', x !== v)); $('bar').classList.toggle('hidden', v !== 'vForm'); window.scrollTo(0, 0); }
+
+$('whoList').innerHTML = AV.trainers.map(t => `<button class="who-btn" data-k="${t.key}">${esc(t.short)}</button>`).join('');
+$('whoList').addEventListener('click', e => {
+  const b = e.target.closest('.who-btn'); if (!b) return;
+  start(AV.trainers.find(t => t.key === b.dataset.k), null);
+});
+
+async function start(t, o) {
+  T = t; other = o; $('eStart').textContent = '';
+  const name = t ? t.name : o.name;
+  $('who').textContent = name;
+  let prev = null;
+  prev = store.get('sfmAv:' + (t ? t.key : name));
+  const curOpens = t ? t.week.filter(w => w[1] === 'Open').map(w => w[0]) : [];
+  st = prev ? { open: prev.open || [], cant: prev.cant || [], days: prev.days || null, weekends: prev.weekends || '', choice: prev.choice || '', ack: !!prev.ack, personal: prev.personal || [], away: prev.away || [], note: prev.note || '' }
+            : { open: curOpens, cant: t ? t.cant.slice() : [], days: t ? t.week.length : null, weekends: '', choice: '', ack: false, personal: [], away: [], note: '' };
+  renderAll(!!prev); show('vForm');
+}
+
+function renderAll(returning) {
+  const first = T ? T.short : other.name.split(' ')[0];
+  $('hiLine').textContent = returning ? 'Welcome back, ' + first : 'Hi ' + first;
+  if (T && T.week.length) {
+    $('secWeek').classList.remove('hidden');
+    $('weekLabel').textContent = 'Your shifts this week (' + AV.weekLabel + '):';
+    $('weekTable').innerHTML = T.week.map(w => `<tr><td>${w[0]}</td><td>${esc(w[2])}${w[1] ? ' <span class="muted">· ' + esc(w[1]) + '</span>' : ''}</td></tr>`).join('');
+    const hrs = T.week.reduce((a, w) => a + w[3], 0);
+    $('weekTotal').textContent = T.week.length + ' days, ' + fmtH(hrs) + ' hours.';
+    const opens = T.week.filter(w => w[1] === 'Open').map(w => w[0]);
+    $('openHelp').textContent = 'Opens run 6am to 12pm. ' + (opens.length ? 'You open on ' + opens.join(' and ') + ' now. ' : 'You have no opens right now. ') + 'Tap every day you could do.';
+    $('daysHelp').textContent = 'You work ' + T.week.length + ' days now.';
+    $('cantHelp').textContent = 'Only the ones you can never do, every week (another job, school, family). ' + (T.cant.length ? 'Red ones are what we have on file in Connecteam: tap to change.' : 'Tap to mark.');
+  } else { $('secWeek').classList.toggle('hidden', !returning); $('weekLabel').textContent = ''; $('weekTable').innerHTML = ''; $('weekTotal').textContent = ''; $('daysHelp').textContent = ''; }
+  renderOpen(); renderCant(); renderDays(); renderWeekends(); renderPersonal(); renderAway(); $('note').value = st.note || '';
+}
+
+function renderOpen() {
+  $('openChips').innerHTML = AV.weekdays.map(d => `<button class="chip${st.open.indexOf(d) >= 0 ? ' on' : ''}" data-d="${d}">${d.slice(0, 3)}</button>`).join('') +
+    `<button class="chip${st.open.length === 0 && st.openNone ? ' on' : ''}" data-d="">None</button>`;
+  progress();
+}
+$('openChips').addEventListener('click', e => {
+  const c = e.target.closest('.chip'); if (!c) return; const d = c.dataset.d;
+  if (!d) { st.open = []; st.openNone = true; }
+  else {
+    st.openNone = false; const i = st.open.indexOf(d);
+    if (i >= 0) st.open.splice(i, 1); else { st.open.push(d); st.cant = st.cant.filter(x => x !== d + ' open'); renderCant(); }
+  }
+  renderOpen();
+});
+
+function renderCant() {
+  $('cantGrid').innerHTML = AV.days.map(d => `<div class="dayrow"><b>${d.slice(0, 3)}</b><div class="chips">${shiftsFor(d).map(s => { const k = d + ' ' + s.id; return `<button class="chip cant${st.cant.indexOf(k) >= 0 ? ' on' : ''}" data-k="${k}">${esc(s.label)}<small>${esc(s.time)}</small></button>`; }).join('')}</div></div>`).join('');
+}
+$('cantGrid').addEventListener('click', e => {
+  const c = e.target.closest('.chip'); if (!c) return; const k = c.dataset.k, i = st.cant.indexOf(k);
+  if (i >= 0) st.cant.splice(i, 1); else { st.cant.push(k); const [d, id] = k.split(' '); if (id === 'open') { st.open = st.open.filter(x => x !== d); renderOpen(); } }
+  renderCant();
+});
+
+function renderDays() {
+  $('dayChips').innerHTML = [1, 2, 3, 4, 5, 6].map(n => `<button class="chip${st.days === n ? ' on' : ''}" data-n="${n}">${n}</button>`).join('');
+  progress();
+}
+$('dayChips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; st.days = +c.dataset.n; renderDays(); });
+
+const hasWeekend = () => !!(T && T.week.some(w => w[0] === 'Saturday' || w[0] === 'Sunday'));
+function renderWeekends() {
+  const opts = AV.weekendChoices.filter(c => c !== 'Keep my weekend shift' || hasWeekend());
+  if (st.weekends && opts.indexOf(st.weekends) < 0) st.weekends = '';
+  $('wkHelp').textContent = 'We are exploring rotating weekend shifts, so weekends are shared across the team. ' + (hasWeekend() ? 'Would you like to join the weekend rotation, keep your weekend shift, or not work weekends?' : 'Would you like to join the weekend rotation, or not work weekends?');
+  $('wkChips').innerHTML = opts.map(c => `<button class="chip${st.weekends === c ? ' on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  progress();
+}
+$('wkChips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; st.weekends = c.dataset.c; renderWeekends(); });
+
+function renderPersonal() {
+  const qs = T ? T.questions : [], ch = T && T.choice;
+  $('secPersonal').classList.toggle('hidden', !qs.length && !ch);
+  $('pChoice').innerHTML = ch ? `<p style="font-weight:700;margin:4px 0 4px">${esc(ch.q)}</p>` + ch.options.map(o => `<button class="opt${st.choice === o.id ? ' on' : ''}" data-o="${o.id}"><b>${esc(o.label)}</b><span>${esc(o.detail)}</span></button>` + (o.ack && st.choice === o.id ? `<label class="ack"><input type="checkbox" id="ackBox"${st.ack ? ' checked' : ''}> ${esc(o.ack)}</label>` : '')).join('') : '';
+  $('pQs').innerHTML = qs.map((q, i) => `<label for="pq${i}" style="font-weight:600;font-size:15.5px;margin-top:4px">${esc(q)}</label><textarea id="pq${i}">${esc(st.personal[i] || '')}</textarea>`).join('');
+}
+
+$('pChoice').addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b) return; if (st.choice !== b.dataset.o) st.ack = false; st.choice = b.dataset.o; renderPersonal(); progress(); });
+$('pChoice').addEventListener('change', e => { if (e.target.id === 'ackBox') { st.ack = e.target.checked; progress(); } });
+
+function renderAway() {
+  $('aways').innerHTML = st.away.map((r, i) => `
+    <div class="row aw" data-i="${i}">
+      <div><label>From</label><input type="date" data-k="from" value="${esc(r.from || '')}"></div>
+      <div><label>To (if more than a day)</label><input type="date" data-k="to" value="${esc(r.to || '')}"></div>
+      <button class="x" data-del="${i}" aria-label="Remove">×</button>
+      <div class="full"><input data-k="hours" placeholder="All day, or which hours (e.g. after 12pm)" value="${esc(r.hours || '')}" style="min-height:40px;padding:8px 10px"></div>
+    </div>`).join('');
+}
+$('aways').addEventListener('input', e => { const row = e.target.closest('.row'); if (row && e.target.dataset.k) st.away[+row.dataset.i][e.target.dataset.k] = e.target.value; });
+$('aways').addEventListener('click', e => { if (e.target.dataset.del !== undefined) { st.away.splice(+e.target.dataset.del, 1); renderAway(); } });
+$('addAway').onclick = () => { st.away.push({ from: '', to: '', hours: '' }); renderAway(); };
+
+function progress() {
+  const left = [];
+  if (!st.open.length && !st.openNone) left.push('6am days');
+  if (!st.days) left.push('days a week');
+  if (!st.weekends) left.push('weekends');
+  if (T && T.choice && !st.choice) left.push('which week');
+  const ackOpt = T && T.choice && T.choice.options.find(o => o.id === st.choice && o.ack);
+  if (ackOpt && !st.ack) left.push('the commitment');
+  $('progress').textContent = left.length ? 'Still to answer: ' + left.join(', ') : 'Ready to save';
+}
+
+$('bSave').onclick = async () => {
+  $('eForm').textContent = '';
+  if (!st.open.length && !st.openNone) { $('eForm').textContent = 'Question 1: tap the days you could open, or None.'; $('openChips').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  if (!st.days) { $('eForm').textContent = 'Question 3: tap how many days a week.'; $('dayChips').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  if (!st.weekends) { $('eForm').textContent = 'Question 4: pick an answer about weekends.'; $('wkChips').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  if (T && T.choice && !st.choice) { $('eForm').textContent = 'Pick which week you would prefer.'; $('pChoice').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  const ackOpt = T && T.choice && T.choice.options.find(o => o.id === st.choice && o.ack);
+  if (ackOpt && !st.ack) { $('eForm').textContent = 'Tick the commitment under the 5-day week, or pick another option.'; $('pChoice').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  const qs = T ? T.questions : [];
+  const personal = qs.map((q, i) => ($('pq' + i) || {}).value || '');
+  st.note = $('note').value;
+  if ($('fWeb').value) return;
+  $('bSave').disabled = true; $('bSave').textContent = 'Saving…';
+  try {
+    const payload = buildPayload(T, st, personal);
+    await fetch(HOOK, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ payload: JSON.stringify(payload) }) });
+    store.set('sfmAv:' + T.key, payload.data);
+    $('dName').textContent = T.short;
+    $('dMsg').textContent = 'Your availability is saved. Conner has it now.';
+    show('vDone');
+  } catch (e) { $('eForm').textContent = e.message || 'Could not save. Try again.'; }
+  $('bSave').disabled = false; $('bSave').textContent = 'Save';
+};
+$('bEdit').onclick = () => show('vForm');
+const qk = (new URLSearchParams(location.search).get('t') || AV.key || '').toLowerCase();
+if (qk && AV.trainers.find(t => t.key === qk)) start(AV.trainers.find(t => t.key === qk), null);
+</script>
+</body>
+</html>
